@@ -107,7 +107,9 @@ is explicit.</p>
 <tr class="even">
 <td>any <code>pari.fun(...)</code>
 </td>
-<td><code>pari_call("fun", ...)</code></td>
+<td>
+<code>P$fun(...)</code> or <code>pari_call("fun", ...)</code>
+</td>
 </tr>
 <tr class="odd">
 <td><code>Gen</code></td>
@@ -158,9 +160,9 @@ option.</p>
 <span><span class="va">p</span> <span class="op">&lt;-</span> <span class="va">x</span><span class="op">^</span><span class="fl">4</span> <span class="op">+</span> <span class="fl">1</span></span>
 <span><span class="va">p</span></span>
 <span><span class="co">#&gt; x^4 + 1</span></span>
-<span><span class="fu"><a href="../reference/pari_call.html">pari_call</a></span><span class="op">(</span><span class="st">"polisirreducible"</span>, <span class="va">p</span><span class="op">)</span></span>
+<span><span class="va">P</span><span class="op">$</span><span class="fu">polisirreducible</span><span class="op">(</span><span class="va">p</span><span class="op">)</span></span>
 <span><span class="co">#&gt; 1</span></span>
-<span><span class="fu"><a href="../reference/pari_call.html">pari_call</a></span><span class="op">(</span><span class="st">"factormod"</span>, <span class="va">p</span>, <span class="fl">17</span><span class="op">)</span></span>
+<span><span class="va">P</span><span class="op">$</span><span class="fu">factormod</span><span class="op">(</span><span class="va">p</span>, <span class="fl">17</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [Mod(1, 17)*x + Mod(2, 17), 1; Mod(1, 17)*x + Mod(8, 17), 1; Mod(1, 17)*x + Mod(9, 17), 1; Mod(1, 17)*x + Mod(15, 17), 1]</span></span></code></pre></div>
   </main>
 </div>

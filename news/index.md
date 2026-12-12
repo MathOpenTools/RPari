@@ -23,3 +23,9 @@
   [`pari_eulerphi()`](https://oeistools.github.io/RPari/reference/pari_wrappers.md),
   [`pari_polcyclo()`](https://oeistools.github.io/RPari/reference/pari_wrappers.md)
   and 19 more.
+- `P$name(...)` calls any of the ~1,200 GP functions by name, with
+  completion of the names in RStudio;
+  [`pari_functions()`](https://oeistools.github.io/RPari/reference/pari_functions.md)
+  lists them by section and
+  [`pari_help()`](https://oeistools.github.io/RPari/reference/pari_help.md)
+  shows gp’s help.

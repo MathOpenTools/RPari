@@ -17,7 +17,7 @@ happens in PARI, and conversion to the host language is explicit.
 | `pari(5)`               | `pari(5)`                                    |
 | `pari.factor(n)`        | `pari_factor(n)`                             |
 | `pari.eulerphi(n)`      | `pari_eulerphi(n)`                           |
-| any `pari.fun(...)`     | `pari_call("fun", ...)`                      |
+| any `pari.fun(...)`     | `P$fun(...)` or `pari_call("fun", ...)`      |
 | `Gen`                   | `pari` object                                |
 | `x + y`, `x ** 2`       | `x + y`, `x^2`                               |
 | `x[0]` (0-based)        | `x[1]` (1-based, as in GP)                   |
@@ -38,8 +38,8 @@ x <- gp("x")
 p <- x^4 + 1
 p
 #> x^4 + 1
-pari_call("polisirreducible", p)
+P$polisirreducible(p)
 #> 1
-pari_call("factormod", p, 17)
+P$factormod(p, 17)
 #> [Mod(1, 17)*x + Mod(2, 17), 1; Mod(1, 17)*x + Mod(8, 17), 1; Mod(1, 17)*x + Mod(9, 17), 1; Mod(1, 17)*x + Mod(15, 17), 1]
 ```

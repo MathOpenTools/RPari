@@ -10,6 +10,12 @@ Run GP code and keep the results as PARI objects.
   Convert R values to PARI
 - [`pari_call()`](https://oeistools.github.io/RPari/reference/pari_call.md)
   : Call a PARI/GP function
+- [`P`](https://oeistools.github.io/RPari/reference/P.md) : Every GP
+  function, by name
+- [`pari_functions()`](https://oeistools.github.io/RPari/reference/pari_functions.md)
+  : List the GP functions
+- [`pari_help()`](https://oeistools.github.io/RPari/reference/pari_help.md)
+  : Help on a GP function
 - [`gp_run()`](https://oeistools.github.io/RPari/reference/gp_run.md) :
   Run GP code
 - [`gp_string()`](https://oeistools.github.io/RPari/reference/gp_string.md)

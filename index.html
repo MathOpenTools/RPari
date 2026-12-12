@@ -66,7 +66,7 @@
 </h2>
 <ul>
 <li>
-<strong>The whole of GP from R.</strong> About 1,500 GP functions are one <code><a href="reference/pari_call.html">pari_call()</a></code> away, and the common number theory ones have <code>pari_*</code> wrappers.</li>
+<strong>The whole of GP from R.</strong> All of the ~1,200 GP functions are one <code>P$</code> away, and the common number theory ones have <code>pari_*</code> wrappers.</li>
 <li>
 <strong>Exact by default.</strong> Integers of any size, fractions, polynomials and algebraic numbers stay in gp; <code><a href="reference/as_r.html">as_r()</a></code> returns <code><a href="https://rdrr.io/pkg/gmp/man/biginteger.html" class="external-link">gmp::bigz</a></code> and <code><a href="https://rdrr.io/pkg/gmp/man/bigrational.html" class="external-link">gmp::bigq</a></code> when R’s doubles would lose digits.</li>
 <li>
@@ -137,14 +137,22 @@
 <div class="section level3">
 <h3 id="any-gp-function">Any GP function<a class="anchor" aria-label="anchor" href="#any-gp-function"></a>
 </h3>
+<p><code>P$name(...)</code> calls any GP function, like <code>pari.name(...)</code> in cypari2; <code>P$</code> completes the names in RStudio, and <code><a href="reference/pari_help.html">pari_help()</a></code> explains them:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="reference/pari_call.html">pari_call</a></span><span class="op">(</span><span class="st">"znprimroot"</span>, <span class="fl">1000003</span><span class="op">)</span>         <span class="co"># a primitive root</span></span>
+<code class="sourceCode R"><span><span class="va">P</span><span class="op">$</span><span class="fu">znprimroot</span><span class="op">(</span><span class="fl">1000003</span><span class="op">)</span>               <span class="co"># a primitive root</span></span>
 <span><span class="co">#&gt; Mod(2, 1000003)</span></span>
-<span><span class="fu"><a href="reference/pari_call.html">pari_call</a></span><span class="op">(</span><span class="st">"quadclassunit"</span>, <span class="op">-</span><span class="fl">1000003</span><span class="op">)</span>     <span class="co"># class group of Q(sqrt(-1000003))</span></span>
+<span><span class="va">P</span><span class="op">$</span><span class="fu">quadclassunit</span><span class="op">(</span><span class="op">-</span><span class="fl">1000003</span><span class="op">)</span>           <span class="co"># class group of Q(sqrt(-1000003))</span></span>
 <span><span class="co">#&gt; [105, [105], [Qfb(71, 23, 3523)], 1]</span></span>
-<span><span class="va">E</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/pari_call.html">pari_call</a></span><span class="op">(</span><span class="st">"ellinit"</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">1</span>, <span class="op">-</span><span class="fl">1</span>, <span class="fl">0</span><span class="op">)</span><span class="op">)</span>  <span class="co"># the curve 37a</span></span>
-<span><span class="fu"><a href="reference/pari_call.html">pari_call</a></span><span class="op">(</span><span class="st">"ellanalyticrank"</span>, <span class="va">E</span><span class="op">)</span>          <span class="co"># its rank and L'(E, 1)</span></span>
-<span><span class="co">#&gt; [1, 0.30599977383405230182048368332167647445]</span></span></code></pre></div>
+<span><span class="va">E</span> <span class="op">&lt;-</span> <span class="va">P</span><span class="op">$</span><span class="fu">ellinit</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="fl">0</span>, <span class="fl">1</span>, <span class="op">-</span><span class="fl">1</span>, <span class="fl">0</span><span class="op">)</span><span class="op">)</span>   <span class="co"># the elliptic curve 37a</span></span>
+<span><span class="va">P</span><span class="op">$</span><span class="fu">ellanalyticrank</span><span class="op">(</span><span class="va">E</span><span class="op">)</span>                <span class="co"># its rank and L'(E, 1)</span></span>
+<span><span class="co">#&gt; [1, 0.30599977383405230182048368332167647445]</span></span>
+<span><span class="fu"><a href="reference/pari_help.html">pari_help</a></span><span class="op">(</span><span class="st">"ellanalyticrank"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; ellanalyticrank(E,{eps}): returns the order of vanishing at s=1 of the </span></span>
+<span><span class="co">#&gt; L-function of the elliptic curve E and the value of the first nonzero </span></span>
+<span><span class="co">#&gt; derivative. To determine this order, it is assumed that any value less than eps </span></span>
+<span><span class="co">#&gt; is zero. If no value of eps is given, 2^(-bitprecision/2) is used.</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="fu"><a href="reference/pari_functions.html">pari_functions</a></span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 1165</span></span></code></pre></div>
 </div>
 <div class="section level3">
 <h3 id="pari-objects">PARI objects<a class="anchor" aria-label="anchor" href="#pari-objects"></a>

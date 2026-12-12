@@ -21,9 +21,8 @@ Documentation: **<https://oeistools.github.io/RPari/>**
 
 ## Why rpari
 
-- **The whole of GP from R.** About 1,500 GP functions are one
-  [`pari_call()`](https://oeistools.github.io/RPari/reference/pari_call.md)
-  away, and the common number theory ones have `pari_*` wrappers.
+- **The whole of GP from R.** All of the ~1,200 GP functions are one
+  `P$` away, and the common number theory ones have `pari_*` wrappers.
 - **Exact by default.** Integers of any size, fractions, polynomials and
   algebraic numbers stay in gp;
   [`as_r()`](https://oeistools.github.io/RPari/reference/as_r.md)
@@ -86,15 +85,27 @@ pari_polcyclo(30)
 
 ### Any GP function
 
+`P$name(...)` calls any GP function, like `pari.name(...)` in cypari2;
+`P$` completes the names in RStudio, and
+[`pari_help()`](https://oeistools.github.io/RPari/reference/pari_help.md)
+explains them:
+
 ``` r
 
-pari_call("znprimroot", 1000003)         # a primitive root
+P$znprimroot(1000003)               # a primitive root
 #> Mod(2, 1000003)
-pari_call("quadclassunit", -1000003)     # class group of Q(sqrt(-1000003))
+P$quadclassunit(-1000003)           # class group of Q(sqrt(-1000003))
 #> [105, [105], [Qfb(71, 23, 3523)], 1]
-E <- pari_call("ellinit", c(0, 0, 1, -1, 0))  # the curve 37a
-pari_call("ellanalyticrank", E)          # its rank and L'(E, 1)
+E <- P$ellinit(c(0, 0, 1, -1, 0))   # the elliptic curve 37a
+P$ellanalyticrank(E)                # its rank and L'(E, 1)
 #> [1, 0.30599977383405230182048368332167647445]
+pari_help("ellanalyticrank")
+#> ellanalyticrank(E,{eps}): returns the order of vanishing at s=1 of the 
+#> L-function of the elliptic curve E and the value of the first nonzero 
+#> derivative. To determine this order, it is assumed that any value less than eps 
+#> is zero. If no value of eps is given, 2^(-bitprecision/2) is used.
+length(pari_functions())
+#> [1] 1165
 ```
 
 ### PARI objects
