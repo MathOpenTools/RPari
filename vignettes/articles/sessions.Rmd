@@ -1,0 +1,95 @@
+---
+title: "Sessions, errors and performance"
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  eval = rpari::gp_available()
+)
+```
+
+```{r setup}
+library(rpari)
+```
+
+## The default session
+
+The first call that needs gp starts a session and keeps it for the rest
+of the R session; `gp_default()` returns it and `gp_stop()` ends it (the
+next call starts a new one).
+
+```{r}
+gp_default()
+```
+
+## Independent sessions
+
+`gp_session()` starts another gp process with its own variables, stack
+size and timeout. Pass it as `session` to any function:
+
+```{r}
+s <- gp_session(parisize = 64e6, timeout = 5)
+gp_run("N = 10^20 + 39", s)
+pari_isprime("N", session = s)
+```
+
+Objects belong to their session: combining objects of two sessions is an
+error, and so is using an object after its session stopped.
+
+## Errors
+
+A GP error becomes an R error of class `rpari_error`. Its message is the
+last line gp printed, and the whole output is in `gp_output`. The session
+keeps running:
+
+```{r}
+err <- tryCatch(gp("1/0", s), rpari_error = identity)
+conditionMessage(err)
+gp("1 + 1", s)
+```
+
+## Timeouts
+
+A command that runs longer than the session's `timeout` (60 seconds by
+default) is interrupted with `SIGINT`, the same as pressing Ctrl-C in gp.
+The session survives and keeps its variables:
+
+```{r}
+s2 <- gp_session(timeout = 1)
+tryCatch(gp_run("while(1, )", s2), error = conditionMessage)
+gp("2 + 2", s2)
+gp_stop(s2)
+```
+
+## Memory
+
+Each `pari` object is a gp variable. When R's garbage collector drops an
+object, its variable is set to `0` at the next call, so the memory goes
+back to gp. Large intermediate results that are only needed in gp are
+best kept in gp variables with `gp_run()`.
+
+`parisize` is gp's initial stack; gp doubles it as needed up to
+`parisizemax` (1 GB by default).
+
+## Performance
+
+`rpari` talks to gp through pipes. The computation itself runs at the
+full speed of PARI's C library; each call adds a round trip of about a
+millisecond:
+
+```{r}
+system.time(for (i in 1:200) gp("1 + 1", s))[["elapsed"]] / 200
+system.time(gp("factor(2^256 + 1)", s))
+```
+
+So prefer one call that does a lot over many small ones: build vectors
+with GP's `vector()`, `select()` and `apply()` and convert once.
+
+```{r}
+# 1 call instead of 1000
+squarefree <- gp("select(issquarefree, [1..1000])", s)
+length(as_r(squarefree))
+gp_stop(s)
+```

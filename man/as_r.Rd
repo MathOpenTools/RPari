@@ -23,11 +23,11 @@ An R value.
 \description{
 \tabular{ll}{
    PARI \tab R \cr
-   \code{t_INT} \tab integer, or double up to 2^53, else \link[gmp:bigz]{gmp::bigz} (or character without gmp) \cr
+   \code{t_INT} \tab integer; double up to 2^53; else \link[gmp:bigz]{gmp::bigz} or character \cr
    \code{t_FRAC} \tab \link[gmp:bigq]{gmp::bigq} (character without gmp) \cr
    \code{t_REAL} \tab double \cr
    \code{t_COMPLEX} \tab complex \cr
-   \code{t_VEC}, \code{t_COL} \tab vector when every entry is a number of one type, else list \cr
+   \code{t_VEC}, \code{t_COL} \tab vector if all numbers of one type, else list \cr
    \code{t_MAT} \tab matrix (a list matrix when the entries are not numbers) \cr
    \code{t_STR} \tab character \cr
    other types (polynomials, \code{Mod}, series…) \tab character, as gp prints them \cr

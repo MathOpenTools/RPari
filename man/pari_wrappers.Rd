@@ -96,6 +96,37 @@ Thin wrappers around the PARI/GP functions of the same name without the
 and character strings, which are taken as GP code. \code{NULL} optional
 arguments are left out, so GP uses its own defaults.
 }
+\details{
+\tabular{lll}{
+   Function \tab GP \tab Computes \cr
+   \code{pari_factor(x, lim)} \tab \code{factor} \tab factorization (primes and exponents) \cr
+   \code{pari_isprime(x)} \tab \code{isprime} \tab proven primality (logical) \cr
+   \code{pari_ispseudoprime(x, k)} \tab \code{ispseudoprime} \tab BPSW test (logical) \cr
+   \code{pari_issquarefree(x)} \tab \code{issquarefree} \tab squarefree test (logical) \cr
+   \code{pari_nextprime(x)} \tab \code{nextprime} \tab least prime \verb{>= x} \cr
+   \code{pari_precprime(x)} \tab \code{precprime} \tab greatest prime \verb{<= x} \cr
+   \code{pari_prime(n)} \tab \code{prime} \tab the \code{n}-th prime \cr
+   \code{pari_primes(n)} \tab \code{primes} \tab the first \code{n} primes \cr
+   \code{pari_primepi(x)} \tab \code{primepi} \tab number of primes \verb{<= x} \cr
+   \code{pari_eulerphi(x)} \tab \code{eulerphi} \tab Euler's totient \cr
+   \code{pari_sigma(x, k)} \tab \code{sigma} \tab sum of the \code{k}-th powers of the divisors \cr
+   \code{pari_numdiv(x)} \tab \code{numdiv} \tab number of divisors \cr
+   \code{pari_moebius(x)} \tab \code{moebius} \tab Möbius function \cr
+   \code{pari_omega(x)} \tab \code{omega} \tab number of distinct prime factors \cr
+   \code{pari_bigomega(x)} \tab \code{bigomega} \tab prime factors with multiplicity \cr
+   \code{pari_divisors(x)} \tab \code{divisors} \tab the divisors, in increasing order \cr
+   \code{pari_core(n, flag)} \tab \code{core} \tab squarefree part \cr
+   \code{pari_gcd(x, y)} \tab \code{gcd} \tab greatest common divisor \cr
+   \code{pari_lcm(x, y)} \tab \code{lcm} \tab least common multiple \cr
+   \code{pari_binomial(n, k)} \tab \code{binomial} \tab binomial coefficient \cr
+   \code{pari_fibonacci(n)} \tab \code{fibonacci} \tab Fibonacci number \cr
+   \code{pari_bernfrac(n)} \tab \code{bernfrac} \tab Bernoulli number, as a fraction \cr
+   \code{pari_polcyclo(n, v)} \tab \code{polcyclo} \tab \code{n}-th cyclotomic polynomial \cr
+}
+
+
+Any other GP function is available with \code{\link[=pari_call]{pari_call()}}.
+}
 \examples{
 if (gp_available()) {
   pari_factor("2^64 + 1") # GP code: exact, beyond doubles

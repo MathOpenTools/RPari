@@ -1,0 +1,51 @@
+url: https://oeistools.github.io/RPari/
+
+template:
+  bootstrap: 5
+  bootswatch: flatly
+
+navbar:
+  structure:
+    left: [intro, reference, articles, news]
+    right: [search, github]
+
+home:
+  title: "rpari: PARI/GP from R"
+
+reference:
+  - title: Evaluate and call GP
+    desc: Run GP code and keep the results as PARI objects.
+    contents:
+      - gp
+      - pari
+      - pari_call
+      - gp_run
+      - gp_string
+  - title: PARI objects
+    desc: Arithmetic, indexing and conversion to R.
+    contents:
+      - pari-class
+      - as_r
+      - pari_length
+  - title: Number theory
+    contents:
+      - pari_wrappers
+  - title: Sessions
+    contents:
+      - gp_session
+      - gp_default
+      - gp_stop
+      - gp_available
+      - gp_version
+  - title: Package
+    contents:
+      - rpari-package
+
+articles:
+  - title: Guides
+    navbar: ~
+    contents:
+      - rpari
+      - articles/conversion
+      - articles/sessions
+      - articles/cypari2

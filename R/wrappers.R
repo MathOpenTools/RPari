@@ -9,6 +9,34 @@
 #' and character strings, which are taken as GP code. `NULL` optional
 #' arguments are left out, so GP uses its own defaults.
 #'
+#' | Function | GP | Computes |
+#' | --- | --- | --- |
+#' | `pari_factor(x, lim)` | `factor` | factorization (primes and exponents) |
+#' | `pari_isprime(x)` | `isprime` | proven primality (logical) |
+#' | `pari_ispseudoprime(x, k)` | `ispseudoprime` | BPSW test (logical) |
+#' | `pari_issquarefree(x)` | `issquarefree` | squarefree test (logical) |
+#' | `pari_nextprime(x)` | `nextprime` | least prime `>= x` |
+#' | `pari_precprime(x)` | `precprime` | greatest prime `<= x` |
+#' | `pari_prime(n)` | `prime` | the `n`-th prime |
+#' | `pari_primes(n)` | `primes` | the first `n` primes |
+#' | `pari_primepi(x)` | `primepi` | number of primes `<= x` |
+#' | `pari_eulerphi(x)` | `eulerphi` | Euler's totient |
+#' | `pari_sigma(x, k)` | `sigma` | sum of the `k`-th powers of the divisors |
+#' | `pari_numdiv(x)` | `numdiv` | number of divisors |
+#' | `pari_moebius(x)` | `moebius` | Möbius function |
+#' | `pari_omega(x)` | `omega` | number of distinct prime factors |
+#' | `pari_bigomega(x)` | `bigomega` | prime factors with multiplicity |
+#' | `pari_divisors(x)` | `divisors` | the divisors, in increasing order |
+#' | `pari_core(n, flag)` | `core` | squarefree part |
+#' | `pari_gcd(x, y)` | `gcd` | greatest common divisor |
+#' | `pari_lcm(x, y)` | `lcm` | least common multiple |
+#' | `pari_binomial(n, k)` | `binomial` | binomial coefficient |
+#' | `pari_fibonacci(n)` | `fibonacci` | Fibonacci number |
+#' | `pari_bernfrac(n)` | `bernfrac` | Bernoulli number, as a fraction |
+#' | `pari_polcyclo(n, v)` | `polcyclo` | `n`-th cyclotomic polynomial |
+#'
+#' Any other GP function is available with [pari_call()].
+#'
 #' @param x,y,n,k Arguments of the GP function (see the GP manual).
 #' @param lim For `pari_factor()`, the trial division bound.
 #' @param flag GP `flag` argument.
