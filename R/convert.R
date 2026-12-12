@@ -8,11 +8,11 @@
 #'
 #' | PARI | R |
 #' | --- | --- |
-#' | `t_INT` | integer, or double up to 2^53, else [gmp::bigz] (or character without gmp) |
+#' | `t_INT` | integer; double up to 2^53; else [gmp::bigz] or character |
 #' | `t_FRAC` | [gmp::bigq] (character without gmp) |
 #' | `t_REAL` | double |
 #' | `t_COMPLEX` | complex |
-#' | `t_VEC`, `t_COL` | vector when every entry is a number of one type, else list |
+#' | `t_VEC`, `t_COL` | vector if all numbers of one type, else list |
 #' | `t_MAT` | matrix (a list matrix when the entries are not numbers) |
 #' | `t_STR` | character |
 #' | other types (polynomials, `Mod`, series…) | character, as gp prints them |

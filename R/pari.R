@@ -65,8 +65,8 @@ pari_release <- function(ref) {
 #' @noRd
 pari_name <- function(x, session = NULL) {
   ref <- x$ref
-  if (!gp_alive(ref$session) ||
-    !identical(ref$session$generation, ref$generation)) {
+  stale <- !identical(ref$session$generation, ref$generation)
+  if (!gp_alive(ref$session) || stale) {
     stop("this PARI object belongs to a gp session that has stopped",
       call. = FALSE
     )
@@ -223,7 +223,8 @@ Ops.pari <- function(e1, e2) {
     "%/%" = "\\", "==" = "==", "!=" = "!=", "<" = "<", ">" = ">",
     "<=" = "<=", ">=" = ">=", "&" = "&&", "|" = "||", "!" = "!"
   )
-  op <- ops[[.Generic]]
+  generic <- .Generic # nolint: object_usage_linter.
+  op <- ops[[generic]]
   session <- if (inherits(e1, "pari")) pari_session(e1) else pari_session(e2)
   expr <- if (missing(e2)) {
     sprintf("%s(%s)", op, to_gp(e1, session))
@@ -232,7 +233,7 @@ Ops.pari <- function(e1, e2) {
   }
   res <- gp(expr, session)
   logical_ops <- c("==", "!=", "<", ">", "<=", ">=", "&", "|", "!")
-  if (.Generic %in% logical_ops) as.logical(as_r(res)) else res
+  if (generic %in% logical_ops) as.logical(as_r(res)) else res
 }
 
 #' @export
@@ -244,12 +245,13 @@ Math.pari <- function(x, ...) {
     asin = "asin", atan = "atan", cosh = "cosh", sinh = "sinh",
     tanh = "tanh", gamma = "gamma", lgamma = "lngamma", digamma = "psi"
   )
-  if (!.Generic %in% names(funs)) {
-    stop(.Generic, "() is not available for PARI objects; use pari_call()",
+  generic <- .Generic # nolint: object_usage_linter.
+  if (!generic %in% names(funs)) {
+    stop(generic, "() is not available for PARI objects; use pari_call()",
       call. = FALSE
     )
   }
-  pari_call(funs[[.Generic]], x, session = pari_session(x))
+  pari_call(funs[[generic]], x, session = pari_session(x))
 }
 
 #' @export

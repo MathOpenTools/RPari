@@ -1,3 +1,11 @@
 # rpari 0.0.0.9000
 
-* Initial version.
+* A persistent `gp` session (`gp_session()`, `gp_default()`, `gp_stop()`)
+  with a timeout that interrupts long commands and `rpari_error`
+  conditions for GP errors.
+* `pari` objects that stay in `gp`, with arithmetic, comparisons, math
+  functions and indexing; `gp()`, `pari()`, `pari_call()`, `gp_run()`.
+* `as_r()` converts PARI values to R, with big integers and rationals as
+  `gmp` `bigz` and `bigq`.
+* Number theory wrappers: `pari_factor()`, `pari_isprime()`,
+  `pari_eulerphi()`, `pari_polcyclo()` and 19 more.
