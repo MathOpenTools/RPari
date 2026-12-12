@@ -1,0 +1,100 @@
+---
+title: "Number theory with rpari"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Number theory with rpari}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  eval = rpari::gp_available()
+)
+```
+
+`rpari` runs [PARI/GP](https://pari.math.u-bordeaux.fr/) (The PARI Group,
+2024) from R. The chunks below run only when `gp` is installed.
+
+```{r setup}
+library(rpari)
+gp_version()
+```
+
+## Exact arithmetic
+
+Results stay in `gp` as `pari` objects, so they keep full precision. R
+doubles are exact only up to 2^53: give larger numbers as GP code or as
+`gmp` big integers.
+
+```{r}
+f <- pari_factor("2^128 + 1")
+f
+x <- gp("2^128 + 1")
+x %% pari("59649589127497217")
+```
+
+Written as an R number, `59649589127497217` would be rounded to a double
+before reaching `gp`; `rpari` warns when that happens.
+
+`as_r()` converts a value to R. Big integers become `gmp::bigz` when the
+`gmp` package is installed:
+
+```{r}
+as_r(pari_fibonacci(150))
+as_r(pari_bernfrac(12))
+as_r(pari_divisors(360))
+```
+
+## Calling any GP function
+
+The `pari_*` wrappers cover common number theory functions; `pari_call()`
+calls any other GP function by name, and `gp_run()` defines new ones.
+
+```{r}
+pari_call("znprimroot", 23)
+pari_call("quadclassunit", -47)
+
+gp_run("rad(n) = factorback(factor(n)[, 1])")
+as_r(gp("vector(12, n, rad(n))"))
+```
+
+## An OEIS sequence
+
+The exponents `p` for which `2^p - 1` is prime are the Mersenne exponents,
+sequence [A000043](https://oeis.org/A000043) of the OEIS (OEIS Foundation
+Inc., 2026). The search runs in `gp`; only the result comes back to R.
+
+```{r}
+mersenne <- gp("select(p -> ispseudoprime(2^p - 1), primes(40))")
+as_r(mersenne)
+```
+
+The same terms can be checked one by one from R:
+
+```{r}
+p <- c(2, 3, 5, 7, 11, 13)
+vapply(p, function(k) pari_isprime(sprintf("2^%d - 1", k)), logical(1))
+```
+
+## Sessions and errors
+
+Each call uses the default session unless one is given. A GP error
+becomes an R error of class `rpari_error`, and the session goes on:
+
+```{r}
+s <- gp_session(timeout = 10)
+tryCatch(gp("1/0", s), rpari_error = conditionMessage)
+gp("2 + 2", s)
+gp_stop(s)
+```
+
+## References
+
+OEIS Foundation Inc. (2026). *The On-Line Encyclopedia of Integer
+Sequences*. <https://oeis.org>
+
+The PARI Group (2024). *PARI/GP version 2.17*. Univ. Bordeaux.
+<https://pari.math.u-bordeaux.fr/>

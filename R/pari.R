@@ -166,6 +166,13 @@ gp_scalar <- function(x) {
     }
     out <- sprintf("%.17g", x)
     whole <- x == trunc(x) & abs(x) < 2^53
+    if (any(x == trunc(x) & !whole)) {
+      warning(
+        "a whole number beyond 2^53 is not exact in R and is sent as a ",
+        "real; give it as GP code (\"2^64 + 1\") or as gmp::as.bigz()",
+        call. = FALSE
+      )
+    }
     out[whole] <- sprintf("%.0f", x[whole])
     real <- !whole & !grepl("[.e]", out)
     out[real] <- paste0(out[real], ".")

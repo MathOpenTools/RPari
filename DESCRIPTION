@@ -15,7 +15,10 @@ Imports:
     processx
 Suggests:
     gmp,
+    knitr,
+    rmarkdown,
     testthat (>= 3.0.0)
+VignetteBuilder: knitr
 Config/testthat/edition: 3
 Config/roxygen2/version: 8.1.2
 SystemRequirements: PARI/GP (>= 2.15)

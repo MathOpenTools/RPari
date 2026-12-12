@@ -11,6 +11,8 @@ test_that("R values are written as GP code", {
   expect_equal(to_gp(list(1L, "y")), "[1, y]")
   expect_equal(to_gp(matrix(1:4, 2, byrow = TRUE)), "[1, 2; 3, 4]")
   expect_equal(to_gp(matrix(0L, 0, 2)), "matrix(0, 2)")
+  expect_warning(to_gp(2^60), "2\\^53")
+  expect_equal(to_gp(2^52), "4503599627370496")
   expect_error(to_gp(NA), "NA")
   expect_error(to_gp(NULL), "NULL")
   expect_equal(gp_string("a \"b\" \\"), "\"a \\\"b\\\" \\\\\"")

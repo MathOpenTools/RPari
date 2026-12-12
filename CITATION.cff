@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "rpari: Interface to PARI/GP for Number Theory"
+abstract: >-
+  An R interface to the PARI/GP computer algebra system through a
+  persistent gp session: PARI objects stay in gp and are converted to R
+  types on request.
+authors:
+  - family-names: "Pérez Herrero"
+    given-names: "Enrique"
+    email: energycode.org@gmail.com
+version: 0.0.0.9000
+license: GPL-2.0-or-later
+repository-code: "https://github.com/oeistools/RPari"
+url: "https://github.com/oeistools/RPari"
+keywords:
+  - R
+  - PARI/GP
+  - number theory
+  - computer algebra
+references:
+  - type: software
+    title: "PARI/GP"
+    authors:
+      - name: "The PARI Group"
+    version: "2.17"
+    url: "https://pari.math.u-bordeaux.fr/"
