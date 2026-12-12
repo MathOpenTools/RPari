@@ -26,7 +26,7 @@ happens in PARI, and conversion to the host language is explicit.
 | `pari(5)` | `pari(5)` |
 | `pari.factor(n)` | `pari_factor(n)` |
 | `pari.eulerphi(n)` | `pari_eulerphi(n)` |
-| any `pari.fun(...)` | `pari_call("fun", ...)` |
+| any `pari.fun(...)` | `P$fun(...)` or `pari_call("fun", ...)` |
 | `Gen` | `pari` object |
 | `x + y`, `x ** 2` | `x + y`, `x^2` |
 | `x[0]` (0-based) | `x[1]` (1-based, as in GP) |
@@ -45,6 +45,6 @@ an option.
 x <- gp("x")
 p <- x^4 + 1
 p
-pari_call("polisirreducible", p)
-pari_call("factormod", p, 17)
+P$polisirreducible(p)
+P$factormod(p, 17)
 ```

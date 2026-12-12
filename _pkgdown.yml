@@ -19,6 +19,9 @@ reference:
       - gp
       - pari
       - pari_call
+      - P
+      - pari_functions
+      - pari_help
       - gp_run
       - gp_string
   - title: PARI objects

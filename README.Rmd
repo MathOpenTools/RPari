@@ -31,8 +31,8 @@ Documentation: **<https://oeistools.github.io/RPari/>**
 
 ## Why rpari
 
-- **The whole of GP from R.** About 1,500 GP functions are one
-  `pari_call()` away, and the common number theory ones have `pari_*`
+- **The whole of GP from R.** All of the ~1,200 GP functions are one
+  `P$` away, and the common number theory ones have `pari_*`
   wrappers.
 - **Exact by default.** Integers of any size, fractions, polynomials and
   algebraic numbers stay in gp; `as_r()` returns `gmp::bigz` and
@@ -83,11 +83,16 @@ pari_polcyclo(30)
 
 ### Any GP function
 
+`P$name(...)` calls any GP function, like `pari.name(...)` in cypari2;
+`P$` completes the names in RStudio, and `pari_help()` explains them:
+
 ```{r}
-pari_call("znprimroot", 1000003)         # a primitive root
-pari_call("quadclassunit", -1000003)     # class group of Q(sqrt(-1000003))
-E <- pari_call("ellinit", c(0, 0, 1, -1, 0))  # the curve 37a
-pari_call("ellanalyticrank", E)          # its rank and L'(E, 1)
+P$znprimroot(1000003)               # a primitive root
+P$quadclassunit(-1000003)           # class group of Q(sqrt(-1000003))
+E <- P$ellinit(c(0, 0, 1, -1, 0))   # the elliptic curve 37a
+P$ellanalyticrank(E)                # its rank and L'(E, 1)
+pari_help("ellanalyticrank")
+length(pari_functions())
 ```
 
 ### PARI objects

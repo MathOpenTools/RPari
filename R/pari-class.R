@@ -38,8 +38,8 @@
 #' objects of two sessions cannot be combined.
 #'
 #' @name pari-class
-#' @aliases pari-class Ops.pari Math.pari [.pari print.pari format.pari
-#'   as.character.pari
+#' @aliases pari-class Ops.pari Math.pari [.pari print.pari
+#' @aliases format.pari as.character.pari
 #' @examples
 #' if (gp_available()) {
 #'   a <- pari(10)
