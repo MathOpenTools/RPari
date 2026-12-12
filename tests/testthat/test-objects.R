@@ -1,0 +1,74 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Copyright (c) 2026 Enrique Pérez Herrero
+
+skip_if_not(gp_available(), "PARI/GP (gp) not found")
+
+test_that("R values are written as GP code", {
+  expect_equal(to_gp(5L), "5")
+  expect_equal(to_gp(TRUE), "1")
+  expect_equal(to_gp(c(1L, 2L, 3L)), "[1, 2, 3]")
+  expect_equal(to_gp("x^2 + 1"), "x^2 + 1")
+  expect_equal(to_gp(list(1L, "y")), "[1, y]")
+  expect_equal(to_gp(matrix(1:4, 2, byrow = TRUE)), "[1, 2; 3, 4]")
+  expect_equal(to_gp(matrix(0L, 0, 2)), "matrix(0, 2)")
+  expect_error(to_gp(NA), "NA")
+  expect_error(to_gp(NULL), "NULL")
+  expect_equal(gp_string("a \"b\" \\"), "\"a \\\"b\\\" \\\\\"")
+})
+
+test_that("as_r converts each PARI type", {
+  expect_identical(as_r(gp("7")), 7L)
+  expect_equal(as_r(gp("1.5")), 1.5)
+  expect_equal(as_r(gp("[1, 2, 3]")), 1:3)
+  expect_equal(as_r(gp("2 + 3*I")), complex(real = 2, imaginary = 3))
+  expect_equal(as_r(gp("\"héllo\"")), "héllo")
+  expect_equal(as_r(gp("[1, 2; 3, 4]")), matrix(1:4, 2, byrow = TRUE))
+  expect_type(as_r(gp("x^2 + 1")), "character")
+  expect_type(as_r(gp("[1, \"a\"]")), "list")
+})
+
+test_that("big integers follow the bigint rule", {
+  x <- gp("2^100")
+  expect_type(as_r(x, bigint = "character"), "character")
+  expect_equal(
+    as_r(x, bigint = "character"), "1267650600228229401496703205376"
+  )
+  expect_type(as_r(x, bigint = "double"), "double")
+  skip_if_not_installed("gmp")
+  expect_s3_class(as_r(x), "bigz")
+  expect_s3_class(as_r(gp("2/3")), "bigq")
+  big <- "123456789012345678901234567890"
+  expect_equal(format(pari(gmp::as.bigz(big))), big)
+})
+
+test_that("arithmetic and comparisons work on pari objects", {
+  a <- pari(10)
+  expect_equal(as_r(a + 5), 15)
+  expect_equal(as_r(2 * a), 20)
+  expect_equal(format(a / 4), "5/2")
+  expect_equal(as_r(a^2), 100)
+  expect_equal(as_r(a %% 3), 1)
+  expect_equal(as_r(a %/% 3), 3)
+  expect_equal(as_r(-a), -10)
+  expect_true(a > 3)
+  expect_false(a == 3)
+  expect_equal(as_r(sqrt(pari(16))), 4)
+  expect_equal(as_r(abs(pari(-3))), 3)
+})
+
+test_that("indexing and length follow GP", {
+  v <- gp("primes(10)")
+  expect_equal(pari_length(v), 10)
+  expect_equal(as_r(v[4]), 7)
+  m <- gp("[1, 2; 3, 4]")
+  expect_equal(as_r(m[2, 1]), 3)
+  expect_error(v[1:2], "single positions")
+  expect_equal(as.numeric(v[1]), 2)
+  expect_equal(as.character(gp("x + 1")), "x + 1")
+})
+
+test_that("pari_call builds the call and drops NULL arguments", {
+  expect_equal(as_r(pari_call("binomial", 6, 2)), 15)
+  expect_equal(as_r(pari_call("sigma", 12, NULL)), 28)
+  expect_error(pari_call("bad name", 1))
+})
