@@ -4,16 +4,34 @@
 \name{rpari-package}
 \alias{rpari}
 \alias{rpari-package}
-\title{rpari: Pari/gp From R: A Persistent Gp Session With Pari Objects And Conversion To R Types}
+\title{rpari: an interface to PARI/GP for number theory}
 \description{
-PARI/GP from R: a persistent gp session with PARI objects and conversion to R types.
+\code{rpari} drives a \code{gp} process (PARI/GP >= 2.15) from R. Objects stay in
+\code{gp} as \code{pari} references, like the \code{Gen} objects of the Python package
+cypari2, and are converted to R with \code{\link[=as_r]{as_r()}} only when asked.
+}
+\details{
+Start with \code{\link[=gp]{gp()}}, \code{\link[=pari]{pari()}} and \code{\link[=pari_call]{pari_call()}}, or the
+\link[=pari_wrappers]{number theory wrappers}. A default session starts on first
+use (\code{\link[=gp_default]{gp_default()}}); \code{\link[=gp_session]{gp_session()}} starts independent ones.
+
+Options: \code{rpari.gp} (path to \code{gp}), \code{rpari.bigint} (default \code{bigint}
+rule of \code{\link[=as_r]{as_r()}}).
+}
+\seealso{
+Useful links:
+\itemize{
+  \item \url{https://github.com/oeistools/RPari}
+  \item Report bugs at \url{https://github.com/oeistools/RPari/issues}
+}
+
 }
 \author{
-\strong{Maintainer}: Enrique Pérez Herrero \email{eph.project1500@gmail.com}
+\strong{Maintainer}: Enrique Pérez Herrero \email{energycode.org@gmail.com}
 
 Authors:
 \itemize{
-  \item Enrique Pérez Herrero \email{eph.project1500@gmail.com}
+  \item Enrique Pérez Herrero \email{energycode.org@gmail.com}
 }
 
 }
