@@ -1,0 +1,16 @@
+^.*\.Rproj$
+^\.Rproj\.user$
+^Makefile$
+^project\.mk$
+^\.copier-answers\.yml$
+^PROYECTO\.md$
+^TODO\.md$
+^README\.md$
+^draft$
+^PLAN\.md$
+^LICENSE$
+^docs$
+^\.github$
+^\.lintr$
+^\.gitignore$
+^CLAUDE\.md$

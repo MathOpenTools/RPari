@@ -1,0 +1,23 @@
+Package: rpari
+Title: Interface to 'PARI/GP' for Number Theory
+Version: 0.0.0.9000
+Authors@R:
+    person("Enrique", "Pérez Herrero", , "energycode.org@gmail.com", role = c("aut", "cre"))
+Description: Runs the 'PARI/GP' computer algebra system
+    <https://pari.math.u-bordeaux.fr/> from R through a persistent 'gp'
+    session: PARI objects stay in 'gp' and are converted to R types on
+    request (integers, 'gmp' big numbers, vectors, matrices).
+License: GPL (>= 2)
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+Imports:
+    jsonlite,
+    processx
+Suggests:
+    gmp,
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.2
+SystemRequirements: PARI/GP (>= 2.15)
+URL: https://github.com/oeistools/rpari
+BugReports: https://github.com/oeistools/rpari/issues

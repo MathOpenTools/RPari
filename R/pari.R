@@ -1,0 +1,282 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Copyright (c) 2026 Enrique Pérez Herrero
+# PARI objects. A `pari` value is a reference to a gp variable
+# (rpari_<n>) of one session, like a Gen of cypari2: operations run in
+# gp without copying the value to R. When R garbage-collects the object,
+# its variable is queued and set to 0 at the next command, so gp can
+# reuse the memory.
+
+#' Evaluate a GP expression
+#'
+#' Evaluates one GP expression in a gp session and keeps the result there
+#' as a PARI object. Print it to see it as gp shows it; convert it with
+#' [as_r()], [as.integer()], [as.numeric()], [as.character()] and the
+#' other `as.*` methods.
+#'
+#' @param expr A GP expression, as a string.
+#' @param session A `gp_session`; by default [gp_default()].
+#' @return A `pari` object.
+#' @seealso [pari()] to send R values to PARI, [gp_run()] for statements.
+#' @export
+#' @examples
+#' if (gp_available()) {
+#'   f <- gp("factor(2^64 + 1)")
+#'   f
+#'   as_r(f)
+#' }
+gp <- function(expr, session = gp_default()) {
+  stopifnot(is.character(expr), length(expr) == 1L)
+  expr <- sub("[;[:space:]]+$", "", expr)
+  session$counter <- session$counter + 1L
+  name <- paste0("rpari_", session$counter)
+  line <- sprintf("%s = (%s);", name, expr)
+  if (grepl("\n", expr, fixed = TRUE)) {
+    if (grepl("[{}]", expr)) {
+      stop(
+        "a multi-line expression with braces cannot be wrapped; ",
+        "define it with gp_run() and call it with gp()",
+        call. = FALSE
+      )
+    }
+    line <- paste0("{", line, "}")
+  }
+  gp_lines(session, line)
+  new_pari(session, name)
+}
+
+new_pari <- function(session, name) {
+  ref <- new.env(parent = emptyenv())
+  ref$session <- session
+  ref$name <- name
+  ref$generation <- session$generation
+  reg.finalizer(ref, pari_release)
+  structure(list(ref = ref), class = "pari")
+}
+
+pari_release <- function(ref) {
+  s <- ref$session
+  if (gp_alive(s) && identical(s$generation, ref$generation)) {
+    s$pending <- c(s$pending, ref$name)
+  }
+  invisible(NULL)
+}
+
+#' The gp variable of a PARI object, checked against a session
+#' @noRd
+pari_name <- function(x, session = NULL) {
+  ref <- x$ref
+  if (!gp_alive(ref$session) ||
+    !identical(ref$session$generation, ref$generation)) {
+    stop("this PARI object belongs to a gp session that has stopped",
+      call. = FALSE
+    )
+  }
+  if (!is.null(session) && !identical(session, ref$session)) {
+    stop("PARI objects from different gp sessions cannot be mixed",
+      call. = FALSE
+    )
+  }
+  ref$name
+}
+
+pari_session <- function(x) x$ref$session
+
+#' Convert R values to PARI
+#'
+#' Sends an R value to gp: numbers, `gmp` big integers and fractions,
+#' complex numbers, logical values, vectors (as GP row vectors), matrices
+#' and lists. A character string is taken as GP code, so `pari("x^2 + 1")`
+#' is a polynomial; use [gp_string()] for a GP string.
+#'
+#' @param x An R value.
+#' @param session A `gp_session`.
+#' @return A `pari` object.
+#' @export
+#' @examples
+#' if (gp_available()) {
+#'   pari(c(1, 2, 3))
+#'   pari(matrix(1:4, 2))
+#'   pari(2)^100
+#' }
+pari <- function(x, session = gp_default()) {
+  if (inherits(x, "pari")) {
+    return(x)
+  }
+  gp(to_gp(x, session), session)
+}
+
+#' A GP string literal
+#'
+#' @param x A character string.
+#' @return GP code for the string `x`, quoted and escaped, for use in
+#'   [gp()], [pari()] or [pari_call()].
+#' @export
+#' @examples
+#' gp_string("say \"hi\"")
+gp_string <- function(x) {
+  stopifnot(is.character(x), length(x) == 1L)
+  x <- gsub("\\", "\\\\", x, fixed = TRUE)
+  paste0("\"", gsub("\"", "\\\"", x, fixed = TRUE), "\"")
+}
+
+#' Write an R value as GP code
+#' @noRd
+to_gp <- function(x, session = NULL) {
+  if (inherits(x, "pari")) {
+    return(pari_name(x, session))
+  }
+  if (inherits(x, c("bigz", "bigq"))) {
+    s <- as.character(x)
+    return(if (length(s) == 1L) s else gp_vector(s))
+  }
+  if (is.null(x)) stop("NULL cannot be sent to PARI/GP", call. = FALSE)
+  if (is.list(x)) {
+    return(gp_vector(vapply(x, to_gp, "", session = session)))
+  }
+  if (is.character(x)) {
+    return(if (length(x) == 1L) x else gp_vector(x))
+  }
+  if (anyNA(x)) stop("NA cannot be sent to PARI/GP", call. = FALSE)
+  if (is.logical(x)) x <- as.integer(x)
+  if (is.matrix(x)) {
+    if (!length(x)) {
+      return(sprintf("matrix(%d, %d)", nrow(x), ncol(x)))
+    }
+    rows <- apply(x, 1L, function(r) paste(gp_scalar(r), collapse = ", "))
+    return(paste0("[", paste(rows, collapse = "; "), "]"))
+  }
+  s <- gp_scalar(x)
+  if (length(s) == 1L && is.null(dim(x))) s else gp_vector(s)
+}
+
+gp_vector <- function(s) paste0("[", paste(s, collapse = ", "), "]")
+
+gp_scalar <- function(x) {
+  if (is.complex(x)) {
+    return(paste0(
+      "(", gp_scalar(Re(x)), ")+(", gp_scalar(Im(x)), ")*I"
+    ))
+  }
+  if (is.integer(x)) {
+    return(as.character(x))
+  }
+  if (is.double(x)) {
+    if (any(!is.finite(x))) {
+      stop("Inf and NaN cannot be sent to PARI/GP", call. = FALSE)
+    }
+    out <- sprintf("%.17g", x)
+    whole <- x == trunc(x) & abs(x) < 2^53
+    out[whole] <- sprintf("%.0f", x[whole])
+    real <- !whole & !grepl("[.e]", out)
+    out[real] <- paste0(out[real], ".")
+    return(out)
+  }
+  stop("cannot send a value of class ", class(x)[1L], " to PARI/GP",
+    call. = FALSE
+  )
+}
+
+#' Call a PARI/GP function
+#'
+#' Calls the GP function `fun` with the arguments converted by [pari()].
+#'
+#' @param fun Name of a GP function, such as `"eulerphi"`.
+#' @param ... Arguments, in the order GP expects them.
+#' @param session A `gp_session`.
+#' @return A `pari` object.
+#' @export
+#' @examples
+#' if (gp_available()) {
+#'   pari_call("eulerphi", 2^10)
+#'   pari_call("binomial", 50, 25)
+#' }
+pari_call <- function(fun, ..., session = gp_default()) {
+  stopifnot(
+    is.character(fun), length(fun) == 1L,
+    grepl("^[A-Za-z_][A-Za-z0-9_]*$", fun)
+  )
+  args <- Filter(Negate(is.null), list(...))
+  code <- vapply(args, to_gp, "", session = session)
+  gp(sprintf("%s(%s)", fun, paste(code, collapse = ", ")), session)
+}
+
+#' @export
+print.pari <- function(x, ...) {
+  cat(gp_text(x), sep = "\n")
+  invisible(x)
+}
+
+#' @export
+format.pari <- function(x, ...) paste(gp_text(x), collapse = "\n")
+
+#' @export
+as.character.pari <- function(x, ...) format.pari(x)
+
+gp_text <- function(x) {
+  gp_lines(pari_session(x), sprintf("print(%s);", pari_name(x)))
+}
+
+#' @export
+Ops.pari <- function(e1, e2) {
+  ops <- c(
+    "+" = "+", "-" = "-", "*" = "*", "/" = "/", "^" = "^", "%%" = "%",
+    "%/%" = "\\", "==" = "==", "!=" = "!=", "<" = "<", ">" = ">",
+    "<=" = "<=", ">=" = ">=", "&" = "&&", "|" = "||", "!" = "!"
+  )
+  op <- ops[[.Generic]]
+  session <- if (inherits(e1, "pari")) pari_session(e1) else pari_session(e2)
+  expr <- if (missing(e2)) {
+    sprintf("%s(%s)", op, to_gp(e1, session))
+  } else {
+    sprintf("(%s)%s(%s)", to_gp(e1, session), op, to_gp(e2, session))
+  }
+  res <- gp(expr, session)
+  logical_ops <- c("==", "!=", "<", ">", "<=", ">=", "&", "|", "!")
+  if (.Generic %in% logical_ops) as.logical(as_r(res)) else res
+}
+
+#' @export
+Math.pari <- function(x, ...) {
+  funs <- c(
+    abs = "abs", sign = "sign", sqrt = "sqrt", floor = "floor",
+    ceiling = "ceil", trunc = "truncate", round = "round", exp = "exp",
+    log = "log", cos = "cos", sin = "sin", tan = "tan", acos = "acos",
+    asin = "asin", atan = "atan", cosh = "cosh", sinh = "sinh",
+    tanh = "tanh", gamma = "gamma", lgamma = "lngamma", digamma = "psi"
+  )
+  if (!.Generic %in% names(funs)) {
+    stop(.Generic, "() is not available for PARI objects; use pari_call()",
+      call. = FALSE
+    )
+  }
+  pari_call(funs[[.Generic]], x, session = pari_session(x))
+}
+
+#' @export
+`[.pari` <- function(x, i, j) {
+  name <- pari_name(x)
+  session <- pari_session(x)
+  idx <- if (missing(j)) {
+    to_gp(i, session)
+  } else {
+    paste(to_gp(i, session), to_gp(j, session), sep = ", ")
+  }
+  if (length(i) != 1L || (!missing(j) && length(j) != 1L)) {
+    stop("index PARI objects with single positions", call. = FALSE)
+  }
+  gp(sprintf("%s[%s]", name, idx), session)
+}
+
+#' Number of components of a PARI object
+#'
+#' GP's `#x`: the length of a vector or string, the number of columns of
+#' a matrix.
+#'
+#' @param x A `pari` object.
+#' @return An integer.
+#' @export
+#' @examples
+#' if (gp_available()) pari_length(gp("primes(10)"))
+pari_length <- function(x) {
+  as_r(gp(sprintf("#%s", pari_name(x)), pari_session(x)))
+}

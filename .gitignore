@@ -1,0 +1,95 @@
+# === base ===
+
+# Secrets: never in git
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+credentials*.json
+client_secret*.json
+.pypirc
+.netrc
+*recovery-codes*
+*Recovery-Codes*
+
+# Local material (convention: _local/ never goes to git)
+_local/
+# Copier answers: they hold the local path of the template (copier
+# update still works with the file on disk)
+.copier-answers.yml
+
+# Project notes, plans and AI assistant files: local only (user decision 2026-11-08)
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+AGENTS.md
+PLAN.md
+PROYECTO.md
+TODO.md
+IDEAS.md
+_IDEAS.md
+_TODO.md
+NOTAS.md
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
+.directory
+.Trash-*/
+
+# Editors
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+\#*\#
+
+# Temporary files and logs
+*.tmp
+*.bak
+*.log
+
+# === r ===
+
+# Session and history
+.Rhistory
+.Rapp.history
+.RData
+.RDataTmp
+.Ruserdata
+.Rproj.user/
+
+# Credentials
+.Renviron
+.httr-oauth
+
+# Package build and check output
+/*.tar.gz
+/*.Rcheck/
+*-Ex.R
+
+# knitr / R Markdown
+*_cache/
+*.utf8.md
+*.knit.md
+rsconnect/
+
+# --- project
+
+# Old tests and drafts: local only (user, 2026-12-12)
+draft/
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+*.Rcheck/
+*.tar.gz

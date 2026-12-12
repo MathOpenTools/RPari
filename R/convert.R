@@ -1,0 +1,153 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Copyright (c) 2026 Enrique Pérez Herrero
+# From PARI to R. gp writes the value with rpari_ser() (inst/gp/rpari.gp)
+# as one line of JSON: integers and fractions as decimal strings, every
+# other text as character codes; here it becomes the closest R type.
+
+#' Convert a PARI object to R
+#'
+#' | PARI | R |
+#' | --- | --- |
+#' | `t_INT` | integer, or double up to 2^53, else [gmp::bigz] (or character without gmp) |
+#' | `t_FRAC` | [gmp::bigq] (character without gmp) |
+#' | `t_REAL` | double |
+#' | `t_COMPLEX` | complex |
+#' | `t_VEC`, `t_COL` | vector when every entry is a number of one type, else list |
+#' | `t_MAT` | matrix (a list matrix when the entries are not numbers) |
+#' | `t_STR` | character |
+#' | other types (polynomials, `Mod`, series…) | character, as gp prints them |
+#'
+#' @param x A `pari` object.
+#' @param bigint How to return integers: `"auto"` (as above), `"bigz"`
+#'   (always [gmp::bigz]), `"double"` or `"character"`.
+#' @param ... Unused.
+#' @return An R value.
+#' @export
+#' @examples
+#' if (gp_available()) {
+#'   as_r(gp("[1, 2/3, 2^100, 1.5 + I]"))
+#'   as_r(gp("[1, 2; 3, 4]"))
+#' }
+as_r <- function(x, ...) UseMethod("as_r")
+
+#' @rdname as_r
+#' @export
+as_r.pari <- function(x, bigint = getOption("rpari.bigint", "auto"), ...) {
+  bigint <- match.arg(bigint, c("auto", "bigz", "double", "character"))
+  json <- gp_lines(
+    pari_session(x), sprintf("print(rpari_ser(%s));", pari_name(x))
+  )
+  from_node(jsonlite::fromJSON(json[length(json)], simplifyVector = FALSE),
+    bigint = bigint
+  )
+}
+
+has_gmp <- function() requireNamespace("gmp", quietly = TRUE)
+
+codes_text <- function(codes) {
+  s <- rawToChar(as.raw(unlist(codes)))
+  Encoding(s) <- "UTF-8"
+  s
+}
+
+from_int <- function(v, bigint) {
+  switch(bigint,
+    character = v,
+    double = as.numeric(v),
+    bigz = if (has_gmp()) gmp::as.bigz(v) else v,
+    auto = {
+      n <- as.numeric(v)
+      if (abs(n) <= .Machine$integer.max) {
+        as.integer(v)
+      } else if (abs(n) < 2^53) {
+        n
+      } else if (has_gmp()) {
+        gmp::as.bigz(v)
+      } else {
+        v
+      }
+    }
+  )
+}
+
+from_node <- function(node, bigint) {
+  switch(node$t,
+    t_INT = from_int(node$v, bigint),
+    t_FRAC = if (bigint == "double") {
+      eval(str2lang(node$v))
+    } else if (has_gmp() && bigint != "character") {
+      gmp::as.bigq(node$v)
+    } else {
+      node$v
+    },
+    t_REAL = as.numeric(gsub(" ", "", codes_text(node$s), fixed = TRUE)),
+    t_COMPLEX = complex(
+      real = as.numeric(from_node(node$re, "double")),
+      imaginary = as.numeric(from_node(node$im, "double"))
+    ),
+    t_VEC = ,
+    t_COL = simplify_entries(lapply(node$v, from_node, bigint = bigint)),
+    t_MAT = {
+      e <- simplify_entries(lapply(node$v, from_node, bigint = bigint))
+      if (inherits(e, "bigz")) {
+        gmp::matrix.bigz(e, nrow = node$nrow, ncol = node$ncol)
+      } else {
+        matrix(e, nrow = node$nrow, ncol = node$ncol)
+      }
+    },
+    codes_text(node$s)
+  )
+}
+
+#' One vector when every entry is a single number of the same kind
+#' @noRd
+simplify_entries <- function(e) {
+  if (!length(e)) {
+    return(list())
+  }
+  single <- all(lengths(e) == 1L)
+  plain <- vapply(e, function(v) {
+    is.numeric(v) && !inherits(v, c("bigz", "bigq"))
+  }, TRUE)
+  if (single && all(plain)) {
+    return(unlist(e))
+  }
+  if (single && all(vapply(e, is.complex, TRUE))) {
+    return(unlist(e))
+  }
+  big <- vapply(e, inherits, TRUE, what = "bigz")
+  if (single && all(big | plain) && any(big)) {
+    return(do.call(c, lapply(e, gmp::as.bigz)))
+  }
+  if (single && all(vapply(e, is.character, TRUE))) {
+    return(unlist(e))
+  }
+  e
+}
+
+#' @export
+as.integer.pari <- function(x, ...) as.integer(as_r(x, bigint = "double"))
+
+#' @export
+as.numeric.pari <- function(x, ...) as.numeric(as_r(x, bigint = "double"))
+
+#' @export
+as.double.pari <- as.numeric.pari
+
+#' @export
+as.logical.pari <- function(x, ...) as.logical(as_r(x, bigint = "double"))
+
+#' @export
+as.complex.pari <- function(x, ...) as.complex(as_r(x, bigint = "double"))
+
+#' @export
+as.list.pari <- function(x, ...) {
+  v <- as_r(x, ...)
+  if (is.list(v)) v else as.list(v)
+}
+
+#' @export
+as.vector.pari <- function(x, mode = "any") as.vector(as_r(x), mode)
+
+#' @export
+as.matrix.pari <- function(x, ...) as.matrix(as_r(x, ...))
