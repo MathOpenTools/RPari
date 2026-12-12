@@ -1,0 +1,108 @@
+# Sessions, errors and performance
+
+``` r
+
+library(rpari)
+```
+
+## The default session
+
+The first call that needs gp starts a session and keeps it for the rest
+of the R session;
+[`gp_default()`](https://oeistools.github.io/RPari/reference/gp_default.md)
+returns it and
+[`gp_stop()`](https://oeistools.github.io/RPari/reference/gp_stop.md)
+ends it (the next call starts a new one).
+
+``` r
+
+gp_default()
+#> <gp_session> /usr/bin/gp (running)
+```
+
+## Independent sessions
+
+[`gp_session()`](https://oeistools.github.io/RPari/reference/gp_session.md)
+starts another gp process with its own variables, stack size and
+timeout. Pass it as `session` to any function:
+
+``` r
+
+s <- gp_session(parisize = 64e6, timeout = 5)
+gp_run("N = 10^20 + 39", s)
+pari_isprime("N", session = s)
+#> [1] TRUE
+```
+
+Objects belong to their session: combining objects of two sessions is an
+error, and so is using an object after its session stopped.
+
+## Errors
+
+A GP error becomes an R error of class `rpari_error`. Its message is the
+last line gp printed, and the whole output is in `gp_output`. The
+session keeps running:
+
+``` r
+
+err <- tryCatch(gp("1/0", s), rpari_error = identity)
+conditionMessage(err)
+#> [1] "PARI/GP error: _/_: impossible inverse in gdiv: 0."
+gp("1 + 1", s)
+#> 2
+```
+
+## Timeouts
+
+A command that runs longer than the session’s `timeout` (60 seconds by
+default) is interrupted with `SIGINT`, the same as pressing Ctrl-C in
+gp. The session survives and keeps its variables:
+
+``` r
+
+s2 <- gp_session(timeout = 1)
+tryCatch(gp_run("while(1, )", s2), error = conditionMessage)
+#> [1] "PARI/GP: no answer after 1 s; the command was interrupted"
+gp("2 + 2", s2)
+#> 4
+gp_stop(s2)
+```
+
+## Memory
+
+Each `pari` object is a gp variable. When R’s garbage collector drops an
+object, its variable is set to `0` at the next call, so the memory goes
+back to gp. Large intermediate results that are only needed in gp are
+best kept in gp variables with
+[`gp_run()`](https://oeistools.github.io/RPari/reference/gp_run.md).
+
+`parisize` is gp’s initial stack; gp doubles it as needed up to
+`parisizemax` (1 GB by default).
+
+## Performance
+
+`rpari` talks to gp through pipes. The computation itself runs at the
+full speed of PARI’s C library; each call adds a round trip of about a
+millisecond:
+
+``` r
+
+system.time(for (i in 1:200) gp("1 + 1", s))[["elapsed"]] / 200
+#> [1] 0.000395
+system.time(gp("factor(2^256 + 1)", s))
+#>    user  system elapsed 
+#>   0.001   0.000   0.716
+```
+
+So prefer one call that does a lot over many small ones: build vectors
+with GP’s [`vector()`](https://rdrr.io/r/base/vector.html), `select()`
+and [`apply()`](https://rdrr.io/r/base/apply.html) and convert once.
+
+``` r
+
+# 1 call instead of 1000
+squarefree <- gp("select(issquarefree, [1..1000])", s)
+length(as_r(squarefree))
+#> [1] 608
+gp_stop(s)
+```

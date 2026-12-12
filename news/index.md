@@ -1,0 +1,25 @@
+# Changelog
+
+## rpari 0.0.0.9000
+
+- A persistent `gp` session
+  ([`gp_session()`](https://oeistools.github.io/RPari/reference/gp_session.md),
+  [`gp_default()`](https://oeistools.github.io/RPari/reference/gp_default.md),
+  [`gp_stop()`](https://oeistools.github.io/RPari/reference/gp_stop.md))
+  with a timeout that interrupts long commands and `rpari_error`
+  conditions for GP errors.
+- `pari` objects that stay in `gp`, with arithmetic, comparisons, math
+  functions and indexing;
+  [`gp()`](https://oeistools.github.io/RPari/reference/gp.md),
+  [`pari()`](https://oeistools.github.io/RPari/reference/pari.md),
+  [`pari_call()`](https://oeistools.github.io/RPari/reference/pari_call.md),
+  [`gp_run()`](https://oeistools.github.io/RPari/reference/gp_run.md).
+- [`as_r()`](https://oeistools.github.io/RPari/reference/as_r.md)
+  converts PARI values to R, with big integers and rationals as `gmp`
+  `bigz` and `bigq`.
+- Number theory wrappers:
+  [`pari_factor()`](https://oeistools.github.io/RPari/reference/pari_wrappers.md),
+  [`pari_isprime()`](https://oeistools.github.io/RPari/reference/pari_wrappers.md),
+  [`pari_eulerphi()`](https://oeistools.github.io/RPari/reference/pari_wrappers.md),
+  [`pari_polcyclo()`](https://oeistools.github.io/RPari/reference/pari_wrappers.md)
+  and 19 more.

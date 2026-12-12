@@ -1,0 +1,12 @@
+pandoc: 3.8.3
+pkgdown: 2.2.1
+pkgdown_sha: ~
+articles:
+  articles/conversion: conversion.html
+  articles/cypari2: cypari2.html
+  rpari: rpari.html
+  articles/sessions: sessions.html
+last_built: 2026-12-12T22:42Z
+urls:
+  reference: https://oeistools.github.io/RPari/reference
+  article: https://oeistools.github.io/RPari/articles
