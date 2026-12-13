@@ -3,7 +3,7 @@
 ## rpari (development version)
 
 - A hex logo (`man/figures/logo.png`), in the README and the pkgdown
-  site.
+  site, with its favicons.
 
 ## rpari 0.1.0
 
