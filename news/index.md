@@ -1,6 +1,6 @@
 # Changelog
 
-## rpari 0.0.0.9000
+## rpari 0.1.0
 
 - A persistent `gp` session
   ([`gp_session()`](https://oeistools.github.io/RPari/reference/gp_session.md),
@@ -31,3 +31,7 @@
   and
   [`pari_help()`](https://oeistools.github.io/RPari/reference/pari_help.md)
   shows gp’s help.
+- Windows: gp’s `\r\n` line endings are read correctly. A timeout sends
+  CTRL+BREAK, which may end gp there; the error then says that the
+  session stopped, and the default session starts again on the next
+  call.

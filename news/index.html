@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">rpari</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.0.9000</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -40,7 +40,7 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="0.0.0.9000" id="rpari-0009000">rpari 0.0.0.9000<a class="anchor" aria-label="anchor" href="#rpari-0009000"></a></h2>
+<h2 class="pkg-version" data-toc-text="0.1.0" id="rpari-010">rpari 0.1.0<a class="anchor" aria-label="anchor" href="#rpari-010"></a></h2>
 <ul><li>A persistent <code>gp</code> session (<code><a href="../reference/gp_session.html">gp_session()</a></code>, <code><a href="../reference/gp_default.html">gp_default()</a></code>, <code><a href="../reference/gp_stop.html">gp_stop()</a></code>) with a timeout that interrupts long commands and <code>rpari_error</code> conditions for GP errors.</li>
 <li>
 <code>pari</code> objects that stay in <code>gp</code>, with arithmetic, comparisons, math functions and indexing; <code><a href="../reference/gp.html">gp()</a></code>, <code><a href="../reference/pari.html">pari()</a></code>, <code><a href="../reference/pari_call.html">pari_call()</a></code>, <code><a href="../reference/gp_run.html">gp_run()</a></code>.</li>
@@ -49,6 +49,7 @@
 <li>Number theory wrappers: <code><a href="../reference/pari_wrappers.html">pari_factor()</a></code>, <code><a href="../reference/pari_wrappers.html">pari_isprime()</a></code>, <code><a href="../reference/pari_wrappers.html">pari_eulerphi()</a></code>, <code><a href="../reference/pari_wrappers.html">pari_polcyclo()</a></code> and 19 more.</li>
 <li>
 <code>P$name(...)</code> calls any of the ~1,200 GP functions by name, with completion of the names in RStudio; <code><a href="../reference/pari_functions.html">pari_functions()</a></code> lists them, by the help sections of <code><a href="../reference/pari_functions.html">pari_sections()</a></code>, and <code><a href="../reference/pari_help.html">pari_help()</a></code> shows gp’s help.</li>
+<li>Windows: gp’s <code>\r\n</code> line endings are read correctly. A timeout sends CTRL+BREAK, which may end gp there; the error then says that the session stopped, and the default session starts again on the next call.</li>
 </ul></div>
   </main></div>
 
