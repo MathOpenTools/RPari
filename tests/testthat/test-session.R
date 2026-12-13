@@ -35,6 +35,9 @@ test_that("a command past the timeout is interrupted", {
   s <- gp_session(timeout = 1)
   on.exit(gp_stop(s))
   expect_error(gp_run("while(1, )", s), "interrupted")
+  if (.Platform$OS.type == "windows" && !gp_alive(s)) {
+    skip("the interrupt (CTRL+BREAK) ends gp on Windows")
+  }
   expect_equal(as_r(gp("3 * 3", s)), 9)
 })
 

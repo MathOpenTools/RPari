@@ -40,7 +40,9 @@ gp_available <- function() nzchar(gp_path())
 #' @param parisize Initial size of the PARI stack, in bytes.
 #' @param parisizemax Size the stack may grow to, in bytes.
 #' @param timeout Seconds to wait for each command; a longer computation
-#'   is interrupted and raises an error, and the session stays usable.
+#'   is interrupted and raises an error. The session stays usable, except
+#'   where the interrupt ends `gp` (Windows sends CTRL+BREAK): then it
+#'   stops, and [gp_default()] starts a new one.
 #' @param path Path to the `gp` program.
 #' @return A `gp_session` object.
 #' @seealso [gp_stop()], [gp_default()]
@@ -165,11 +167,17 @@ gp_lines <- function(session, code) {
   if (is.null(out)) {
     session$proc$interrupt()
     marker2 <- sprintf("<<rpari:%d:int>>", session$counter)
-    session$proc$write_input(sprintf("print(\"%s\");\n", marker2))
-    if (is.null(read_until(session, marker2, 10))) session$proc$kill()
+    alive <- tryCatch(
+      {
+        session$proc$write_input(sprintf("print(\"%s\");\n", marker2))
+        !is.null(read_until(session, marker2, 10))
+      },
+      error = function(e) FALSE
+    )
+    if (!alive) gp_stop(session)
     stop(sprintf(
-      "PARI/GP: no answer after %s s; the command was interrupted",
-      session$timeout
+      "PARI/GP: no answer after %s s; the command was interrupted%s",
+      session$timeout, if (alive) "" else " and the gp session stopped"
     ), call. = FALSE)
   }
   is_err <- grepl("^\\s*\\*\\*\\*", out)
@@ -189,24 +197,25 @@ gp_lines <- function(session, code) {
 read_until <- function(session, marker, timeout) {
   proc <- session$proc
   out <- character()
-  deadline <- Sys.time() + timeout
+  deadline <- proc.time()[[3L]] + timeout
   repeat {
-    hit <- match(marker, out)
-    if (!is.na(hit)) {
-      return(out[seq_len(hit - 1L)])
-    }
-    left <- as.numeric(difftime(deadline, Sys.time(), units = "secs"))
+    left <- deadline - proc.time()[[3L]]
     if (left <= 0) {
       return(NULL)
     }
-    if (!proc$is_alive()) {
-      stop("the gp process has ended: ",
-        paste(c(out, proc$read_all_output_lines()), collapse = "\n"),
+    state <- proc$poll_io(as.integer(min(left, 1) * 1000))
+    # gp for Windows ends its lines with \r\n
+    new <- sub("\r$", "", proc$read_output_lines())
+    hit <- match(marker, new)
+    if (!is.na(hit)) {
+      return(c(out, new[seq_len(hit - 1L)]))
+    }
+    out <- c(out, new)
+    if (state[["output"]] == "closed") {
+      stop("the gp process has ended: ", paste(out, collapse = "\n"),
         call. = FALSE
       )
     }
-    proc$poll_io(as.integer(min(left, 1) * 1000))
-    out <- c(out, proc$read_output_lines())
   }
 }
 

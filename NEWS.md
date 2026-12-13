@@ -13,3 +13,6 @@
   completion of the names in RStudio; `pari_functions()` lists them,
   by the help sections of `pari_sections()`, and `pari_help()` shows gp's
   help.
+* Windows: gp's `\r\n` line endings are read correctly. A timeout sends
+  CTRL+BREAK, which may end gp there; the error then says that the
+  session stopped, and the default session starts again on the next call.
