@@ -43,6 +43,18 @@ test_that("big integers follow the bigint rule", {
   expect_equal(format(pari(gmp::as.bigz(big))), big)
 })
 
+test_that("vectors of integers keep the type of their largest entry", {
+  expect_identical(as_r(gp("vector(5000, k, k)")), seq_len(5000L))
+  expect_identical(as_r(gp("[1, 2^40]")), c(1, 2^40))
+  expect_identical(as_r(gp("[1, 2]~"), bigint = "character"), c("1", "2"))
+  expect_identical(as_r(gp("[1, 2; 3, 4]")), matrix(1:4, 2, byrow = TRUE))
+  skip_if_not_installed("gmp")
+  expect_identical(
+    as_r(gp("[1, 2^70]")),
+    gmp::as.bigz(c("1", "1180591620717411303424"))
+  )
+})
+
 test_that("arithmetic and comparisons work on pari objects", {
   a <- pari(10)
   expect_equal(as_r(a + 5), 15)

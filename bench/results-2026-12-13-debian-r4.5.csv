@@ -1,0 +1,25 @@
+"group","case","n","total","per_call","gp"
+"start","gp_session() + helpers",1,0.089,0.089,NA
+"latency","gp_run(""1;"")",2000,1.587,0.0007935,NA
+"latency","gp(""1"") (new object)",2000,1.949,0.0009745,NA
+"latency","as_r(small integer)",2000,2.048,0.001024,NA
+"latency","pari_isprime(1e9 + 7)",2000,4.552,0.002276,NA
+"latency","P$eulerphi(1000)",2000,2.482,0.001241,NA
+"latency","x + 1 (Ops)",2000,2.378,0.001189,NA
+"compute","eulerphi sum (gp only)",1,2.199,2.199,2.199
+"compute","eulerphi sum via gp() + as_r",1,2.183,2.183,2.199
+"transfer","as_r(vector of 1000 ints)",1000,0.00900000000000034,9.00000000000034e-06,0.002
+"transfer","print vector of 1000 ints",1000,0.00100000000000122,1.00000000000122e-06,NA
+"transfer","as_r(vector of 10000 ints)",10000,0.0790000000000006,7.90000000000006e-06,0.016
+"transfer","print vector of 10000 ints",10000,0.00600000000000023,6.00000000000023e-07,NA
+"transfer","as_r(vector of 50000 ints)",50000,0.497999999999998,9.95999999999995e-06,0.09
+"transfer","print vector of 50000 ints",50000,0.0259999999999998,5.19999999999996e-07,NA
+"transfer","as_r(vector of 100000 ints)",1e+05,0.831,8.30999999999999e-06,0.178
+"transfer","print vector of 100000 ints",1e+05,0.0519999999999996,5.19999999999996e-07,NA
+"transfer","as_r(2^200000) (60206 digits)",1,0.00900000000000034,0.00900000000000034,NA
+"transfer","as_r(200x200 matrix)",40000,0.302999999999997,7.57499999999993e-06,NA
+"transfer","as_r(2000 reals)",2000,0.128,6.40000000000001e-05,NA
+"objects","create 10000 objects",10000,8.799,0.0008799,NA
+"objects","next call frees 10000",1,0.0289999999999964,0.0289999999999964,NA
+"timeout","interrupt after 1 s",1,1.003,1.003,NA
+"timeout","session usable afterwards",1,0.00300000000000011,0.00300000000000011,NA
