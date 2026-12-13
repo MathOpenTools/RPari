@@ -1,7 +1,8 @@
 # Number theory with rpari
 
-`rpari` runs [PARI/GP](https://pari.math.u-bordeaux.fr/) (The PARI
-Group, 2024) from R. The chunks below run only when `gp` is installed.
+`rpari` runs [PARI/GP](https://pari.math.u-bordeaux.fr/) (The PARI Group
+2024) from R, in the manner of the Python package cypari2 (The SageMath
+Developers 2024). The chunks below run only when `gp` is installed.
 
 ``` r
 
@@ -91,7 +92,7 @@ as_r(gp("vector(12, n, rad(n))"))
 
 The exponents `p` for which `2^p - 1` is prime are the Mersenne
 exponents, sequence [A000043](https://oeis.org/A000043) of the OEIS
-(OEIS Foundation Inc., 2026). The search runs in `gp`; only the result
+(OEIS Foundation Inc. 2026). The search runs in `gp`; only the result
 comes back to R.
 
 ``` r
@@ -127,8 +128,12 @@ gp_stop(s)
 
 ## References
 
-OEIS Foundation Inc. (2026). *The On-Line Encyclopedia of Integer
-Sequences*. <https://oeis.org>
+OEIS Foundation Inc. 2026. *Entry A000043 in the On-Line Encyclopedia of
+Integer Sequences: Mersenne Exponents*.
+[Https://oeis.org/A000043](https://oeis.org/A000043).
 
-The PARI Group (2024). *PARI/GP version 2.17*. Univ. Bordeaux.
-<https://pari.math.u-bordeaux.fr/>
+The PARI Group. 2024. *PARI/GP Version `2.17`*. Univ. Bordeaux.
+<https://pari.math.u-bordeaux.fr/>.
+
+The SageMath Developers. 2024. *Cypari2: Python Interface to the Number
+Theory Library PARI/GP*. <https://github.com/sagemath/cypari2>.

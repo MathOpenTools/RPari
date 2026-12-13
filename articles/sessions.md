@@ -88,10 +88,10 @@ millisecond:
 ``` r
 
 system.time(for (i in 1:200) gp("1 + 1", s))[["elapsed"]] / 200
-#> [1] 0.00041
+#> [1] 0.000455
 system.time(gp("factor(2^256 + 1)", s))
 #>    user  system elapsed 
-#>   0.001   0.000   0.648
+#>   0.001   0.000   0.691
 ```
 
 So prefer one call that does a lot over many small ones: build vectors

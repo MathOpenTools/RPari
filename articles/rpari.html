@@ -67,9 +67,10 @@
 
     
     
-<p><code>rpari</code> runs <a href="https://pari.math.u-bordeaux.fr/" class="external-link">PARI/GP</a> (The PARI Group,
-2024) from R. The chunks below run only when <code>gp</code> is
-installed.</p>
+<p><code>rpari</code> runs <a href="https://pari.math.u-bordeaux.fr/" class="external-link">PARI/GP</a> <span class="citation">(The PARI Group 2024)</span> from R, in the manner of
+the Python package cypari2 <span class="citation">(The SageMath
+Developers 2024)</span>. The chunks below run only when <code>gp</code>
+is installed.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://oeistools.github.io/RPari/">rpari</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/gp_version.html">gp_version</a></span><span class="op">(</span><span class="op">)</span></span>
@@ -139,9 +140,8 @@ like (see <code><a href="../reference/pari_functions.html">pari_sections()</a></
 <h2 id="an-oeis-sequence">An OEIS sequence<a class="anchor" aria-label="anchor" href="#an-oeis-sequence"></a>
 </h2>
 <p>The exponents <code>p</code> for which <code>2^p - 1</code> is prime
-are the Mersenne exponents, sequence <a href="https://oeis.org/A000043" class="external-link">A000043</a> of the OEIS (OEIS Foundation
-Inc., 2026). The search runs in <code>gp</code>; only the result comes
-back to R.</p>
+are the Mersenne exponents, sequence <a href="https://oeis.org/A000043" class="external-link">A000043</a> of the OEIS <span class="citation">(OEIS Foundation Inc. 2026)</span>. The search runs in
+<code>gp</code>; only the result comes back to R.</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">mersenne</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gp.html">gp</a></span><span class="op">(</span><span class="st">"select(p -&gt; ispseudoprime(2^p - 1), primes(40))"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/as_r.html">as_r</a></span><span class="op">(</span><span class="va">mersenne</span><span class="op">)</span></span>
@@ -166,13 +166,24 @@ goes on:</p>
 <span><span class="co">#&gt; 4</span></span>
 <span><span class="fu"><a href="../reference/gp_stop.html">gp_stop</a></span><span class="op">(</span><span class="va">s</span><span class="op">)</span></span></code></pre></div>
 </div>
-<div class="section level2">
-<h2 id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
+<div class="section level2 unnumbered">
+<h2 class="unnumbered" id="references">References<a class="anchor" aria-label="anchor" href="#references"></a>
 </h2>
-<p>OEIS Foundation Inc. (2026). <em>The On-Line Encyclopedia of Integer
-Sequences</em>. <a href="https://oeis.org" class="external-link uri">https://oeis.org</a></p>
-<p>The PARI Group (2024). <em>PARI/GP version 2.17</em>. Univ. Bordeaux.
-<a href="https://pari.math.u-bordeaux.fr/" class="external-link uri">https://pari.math.u-bordeaux.fr/</a></p>
+<div id="refs" class="references csl-bib-body hanging-indent">
+<div id="ref-oeisA000043" class="csl-entry">
+OEIS Foundation Inc. 2026. <em>Entry <span>A000043</span> in the
+<span>On-Line</span> Encyclopedia of Integer Sequences: Mersenne
+Exponents</em>. <a href="https://oeis.org/A000043" class="external-link uri">Https://oeis.org/A000043</a>.
+</div>
+<div id="ref-pari2024" class="csl-entry">
+The PARI Group. 2024. <em><span>PARI/GP</span> Version
+<code>2.17</code></em>. Univ. Bordeaux. <a href="https://pari.math.u-bordeaux.fr/" class="external-link">https://pari.math.u-bordeaux.fr/</a>.
+</div>
+<div id="ref-cypari2" class="csl-entry">
+The SageMath Developers. 2024. <em>Cypari2: Python Interface to the
+Number Theory Library <span>PARI/GP</span></em>. <a href="https://github.com/sagemath/cypari2" class="external-link">https://github.com/sagemath/cypari2</a>.
+</div>
+</div>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>
