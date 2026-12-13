@@ -1,3 +1,8 @@
+# rpari (development version)
+
+* A hex logo (`man/figures/logo.png`), in the README and the pkgdown
+  site.
+
 # rpari 0.1.0
 
 * A persistent `gp` session (`gp_session()`, `gp_default()`, `gp_stop()`)
