@@ -24,10 +24,7 @@ test_that("P works with another session", {
 
 test_that("pari_functions lists the GP library", {
   secs <- pari_sections()
-  if (!nrow(secs)) {
-    print(gp_help_text("?"))
-    print(gp_help_text("?5"))
-  }
+  if (!nrow(secs)) print(gp_help_text("? *"))
   expect_s3_class(secs, "data.frame")
   expect_true(any(grepl("ELLIPTIC", secs$title)))
   f <- pari_functions()

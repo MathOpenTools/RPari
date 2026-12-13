@@ -119,9 +119,14 @@ pari_functions <- function(section = NULL) {
 #' @export
 pari_sections <- function() {
   if (is.null(.rpari$sections)) {
-    out <- strsplit(gp_help_text("?"), "\n")[[1]]
-    hit <- regmatches(out, regexec("^\\s*([0-9]+):\\s*(.*\\S)\\s*$", out))
-    hit <- hit[lengths(hit) == 3L]
+    # PARI <= 2.17 lists the sections with ?, later versions with ? *.
+    for (query in c("?", "? *")) {
+      out <- strsplit(gp_help_text(query), "\n")[[1]]
+      pat <- "^\\s*([0-9]+):\\s*(.*\\S)\\s*$"
+      hit <- regmatches(out, regexec(pat, out))
+      hit <- hit[lengths(hit) == 3L]
+      if (length(hit)) break
+    }
     secs <- data.frame(
       number = as.integer(vapply(hit, `[`, "", 2L)),
       title = vapply(hit, `[`, "", 3L)
