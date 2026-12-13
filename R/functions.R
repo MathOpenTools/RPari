@@ -114,15 +114,20 @@ pari_functions <- function(section = NULL) {
 # gp drops the rest of its input after listing a help section (?n), so
 # each section is asked of a short-lived gp of its own.
 gp_section <- function(i) {
+  words <- unlist(strsplit(trimws(gp_section_text(i)), "[[:space:]]+"))
+  words[grepl("^[A-Za-z_][A-Za-z0-9_]*$", words)]
+}
+
+gp_section_text <- function(i) {
   input <- tempfile()
   on.exit(unlink(input))
-  writeLines(sprintf("?%d", i), input)
+  writeLines(c(sprintf("?%d", i), "\\q"), input)
   res <- processx::run(
-    gp_path(), c("-q", "-f", "-D", "colors=no"),
-    stdin = input, error_on_status = FALSE, timeout = 30
+    gp_path(), c("-q", "-f", "-D", "colors=no", "-D", "readline=0"),
+    stdin = input, stderr_to_stdout = TRUE, error_on_status = FALSE,
+    timeout = 30, env = c("current", TERM = "dumb", PAGER = "cat")
   )
-  words <- unlist(strsplit(trimws(res$stdout), "[[:space:]]+"))
-  words[grepl("^[A-Za-z_][A-Za-z0-9_]*$", words)]
+  res$stdout
 }
 
 #' Help on a GP function

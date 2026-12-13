@@ -25,6 +25,9 @@ test_that("P works with another session", {
 test_that("pari_functions lists the GP library", {
   f <- pari_functions()
   expect_gt(length(f), 1000)
+  if (length(f) < 1000) {
+    print(substr(gp_section_text(5), 1, 2000))
+  }
   expect_true(all(c("factor", "isprime", "ellinit", "mfinit") %in% f))
   ell <- pari_functions(section = 12)
   expect_true("ellinit" %in% ell)
