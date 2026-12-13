@@ -34,9 +34,16 @@ as_r <- function(x, ...) UseMethod("as_r")
 #' @export
 as_r.pari <- function(x, bigint = getOption("rpari.bigint", "auto"), ...) {
   bigint <- match.arg(bigint, c("auto", "bigz", "double", "character"))
-  json <- gp_lines(
-    pari_session(x), sprintf("print(rpari_ser(%s));", pari_name(x))
-  )
+  gp_value(pari_name(x), pari_session(x), bigint)
+}
+
+#' The value of a GP expression in R, in one round trip
+#'
+#' For a value R needs at once (predicates, comparisons, lengths): no
+#' gp variable is kept.
+#' @noRd
+gp_value <- function(expr, session, bigint = "auto") {
+  json <- gp_lines(session, sprintf("print(rpari_ser(%s));", expr))
   from_node(jsonlite::fromJSON(json[length(json)], simplifyVector = FALSE),
     bigint = bigint
   )
@@ -80,15 +87,15 @@ from_node <- function(node, bigint) {
     } else {
       node$v
     },
-    t_REAL = as.numeric(gsub(" ", "", codes_text(node$s), fixed = TRUE)),
+    t_REAL = as_real(node$v),
     t_COMPLEX = complex(
       real = as.numeric(from_node(node$re, "double")),
       imaginary = as.numeric(from_node(node$im, "double"))
     ),
     t_VEC = ,
-    t_COL = simplify_entries(lapply(node$v, from_node, bigint = bigint)),
+    t_COL = entries(node, bigint),
     t_MAT = {
-      e <- simplify_entries(lapply(node$v, from_node, bigint = bigint))
+      e <- entries(node, bigint)
       if (inherits(e, "bigz")) {
         gmp::matrix.bigz(e, nrow = node$nrow, ncol = node$ncol)
       } else {
@@ -96,6 +103,46 @@ from_node <- function(node, bigint) {
       }
     },
     codes_text(node$s)
+  )
+}
+
+as_real <- function(v) as.numeric(gsub(" ", "", v, fixed = TRUE))
+
+split_list <- function(s) strsplit(s, ",", fixed = TRUE)[[1L]]
+
+#' The entries of a vector or matrix node
+#'
+#' Integers and reals come as one comma-separated string (rpari_flat()
+#' in rpari.gp) and are converted in one step; other entries one by one.
+#' @noRd
+entries <- function(node, bigint) {
+  if (!is.null(node$ints)) {
+    return(ints_vector(split_list(node$ints), bigint))
+  }
+  if (!is.null(node$reals)) {
+    return(as_real(split_list(node$reals)))
+  }
+  simplify_entries(lapply(node$v, from_node, bigint = bigint))
+}
+
+#' Integers given as strings: the result of from_int() on each and
+#' simplify_entries(), without a call per entry
+#' @noRd
+ints_vector <- function(v, bigint) {
+  n <- abs(as.numeric(v))
+  switch(bigint,
+    character = v,
+    double = as.numeric(v),
+    bigz = if (has_gmp()) gmp::as.bigz(v) else v,
+    auto = if (all(n <= .Machine$integer.max)) {
+      as.integer(v)
+    } else if (all(n < 2^53)) {
+      as.numeric(v)
+    } else if (has_gmp()) {
+      gmp::as.bigz(v)
+    } else {
+      simplify_entries(lapply(v, from_int, bigint = "auto"))
+    }
   )
 }
 

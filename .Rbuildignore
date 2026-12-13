@@ -21,3 +21,4 @@
 ^TODO\.md$
 ^vignettes/articles$
 ^_site$
+^bench$

@@ -202,9 +202,13 @@ pari_call <- function(fun, ..., session = gp_default()) {
     is.character(fun), length(fun) == 1L,
     grepl("^[A-Za-z_][A-Za-z0-9_]*$", fun)
   )
+  gp(call_code(fun, ..., session = session), session)
+}
+
+call_code <- function(fun, ..., session) {
   args <- Filter(Negate(is.null), list(...))
   code <- vapply(args, to_gp, "", session = session)
-  gp(sprintf("%s(%s)", fun, paste(code, collapse = ", ")), session)
+  sprintf("%s(%s)", fun, paste(code, collapse = ", "))
 }
 
 #' @export
@@ -238,9 +242,12 @@ Ops.pari <- function(e1, e2) {
   } else {
     sprintf("(%s)%s(%s)", to_gp(e1, session), op, to_gp(e2, session))
   }
-  res <- gp(expr, session)
   logical_ops <- c("==", "!=", "<", ">", "<=", ">=", "&", "|", "!")
-  if (generic %in% logical_ops) as.logical(as_r(res)) else res
+  if (generic %in% logical_ops) {
+    as.logical(gp_value(expr, session, "double"))
+  } else {
+    gp(expr, session)
+  }
 }
 
 #' @export
@@ -287,5 +294,5 @@ Math.pari <- function(x, ...) {
 #' @examples
 #' if (gp_available()) pari_length(gp("primes(10)"))
 pari_length <- function(x) {
-  as_r(gp(sprintf("#%s", pari_name(x)), pari_session(x)))
+  gp_value(sprintf("#%s", pari_name(x)), pari_session(x))
 }

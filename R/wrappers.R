@@ -58,7 +58,9 @@
 NULL
 
 pari_pred <- function(fun, ..., session) {
-  as.logical(as_r(pari_call(fun, ..., session = session)))
+  stopifnot(grepl("^[A-Za-z_][A-Za-z0-9_]*$", fun))
+  code <- call_code(fun, ..., session = session)
+  as.logical(gp_value(code, session, "double"))
 }
 
 #' @rdname pari_wrappers
