@@ -7,7 +7,7 @@
 ## Citation
 
 Source:
-[`inst/CITATION`](https://github.com/oeistools/RPari/blob/main/inst/CITATION)
+[`inst/CITATION`](https://github.com/oeistools/RPari/blob/v0.1.0/inst/CITATION)
 
 Pérez Herrero E (2026). rpari: Interface to PARI/GP for Number Theory. R
 package version 0.1.0. https://github.com/oeistools/RPari
