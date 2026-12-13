@@ -1,6 +1,7 @@
 ---
 title: "Number theory with rpari"
 output: rmarkdown::html_vignette
+bibliography: references.bib
 vignette: >
   %\VignetteIndexEntry{Number theory with rpari}
   %\VignetteEngine{knitr::rmarkdown}
@@ -15,8 +16,8 @@ knitr::opts_chunk$set(
 )
 ```
 
-`rpari` runs [PARI/GP](https://pari.math.u-bordeaux.fr/) (The PARI Group,
-2024) from R. The chunks below run only when `gp` is installed.
+`rpari` runs [PARI/GP](https://pari.math.u-bordeaux.fr/) [@pari2024]
+from R, in the manner of the Python package cypari2 [@cypari2]. The chunks below run only when `gp` is installed.
 
 ```{r setup}
 library(rpari)
@@ -74,8 +75,8 @@ as_r(gp("vector(12, n, rad(n))"))
 ## An OEIS sequence
 
 The exponents `p` for which `2^p - 1` is prime are the Mersenne exponents,
-sequence [A000043](https://oeis.org/A000043) of the OEIS (OEIS Foundation
-Inc., 2026). The search runs in `gp`; only the result comes back to R.
+sequence [A000043](https://oeis.org/A000043) of the OEIS
+[@oeisA000043]. The search runs in `gp`; only the result comes back to R.
 
 ```{r}
 mersenne <- gp("select(p -> ispseudoprime(2^p - 1), primes(40))")
@@ -102,9 +103,3 @@ gp_stop(s)
 ```
 
 ## References
-
-OEIS Foundation Inc. (2026). *The On-Line Encyclopedia of Integer
-Sequences*. <https://oeis.org>
-
-The PARI Group (2024). *PARI/GP version 2.17*. Univ. Bordeaux.
-<https://pari.math.u-bordeaux.fr/>

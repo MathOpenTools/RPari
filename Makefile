@@ -48,7 +48,14 @@ LINT_CMD    ?= $(R) 'l <- lintr::lint_package(); print(l); \
 TEST_CMD    ?= $(R) 'devtools::test(stop_on_failure = TRUE)'
 CHECK_CMD   ?= $(R) 'devtools::check(args = "--as-cran", \
                error_on = "warning")'
-DOCS_CMD    ?= $(R) 'devtools::document()'
+# docs/references.bib is the only bibliography (CON-RLG-001-R006): the
+# vignettes and Rdpack read generated copies, which are not edited by hand.
+DOCS_CMD    ?= bib=docs/references.bib; \
+               if [ -f $$bib ] && [ -d vignettes ]; then \
+                 cp $$bib vignettes/references.bib; fi; \
+               if [ -f $$bib ] && grep -q Rdpack DESCRIPTION; then \
+                 cp $$bib inst/REFERENCES.bib; fi; \
+               $(R) 'devtools::document()'
 BUILD_CMD   ?= $(R) 'devtools::build()'
 CLEAN_CMD   ?= rm -rf *.Rcheck ..Rcheck *.tar.gz
 VERSION_CMD ?= $(R) 'desc::desc_set_version("$(VERSION)")'
