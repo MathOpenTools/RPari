@@ -1,6 +1,8 @@
 <urlset xmlns = 'http://www.sitemaps.org/schemas/sitemap/0.9'>
 <url><loc>https://oeistools.github.io/RPari/404.html</loc></url>
+<url><loc>https://oeistools.github.io/RPari/CONTRIBUTING.html</loc></url>
 <url><loc>https://oeistools.github.io/RPari/LICENSE-text.html</loc></url>
+<url><loc>https://oeistools.github.io/RPari/SECURITY.html</loc></url>
 <url><loc>https://oeistools.github.io/RPari/articles/conversion.html</loc></url>
 <url><loc>https://oeistools.github.io/RPari/articles/cypari2.html</loc></url>
 <url><loc>https://oeistools.github.io/RPari/articles/index.html</loc></url>

@@ -217,6 +217,13 @@ citation("rpari")
 PARI/GP itself should be cited as: The PARI Group, *PARI/GP version
 2.17*, Univ. Bordeaux, <https://pari.math.u-bordeaux.fr/>.
 
+## Contributing
+
+Bug reports, ideas and pull requests are welcome: see
+[CONTRIBUTING.md](https://oeistools.github.io/RPari/CONTRIBUTING.md).
+Security problems are reported privately, as
+[SECURITY.md](https://oeistools.github.io/RPari/SECURITY.md) explains.
+
 ## License
 
 GPL (\>= 2), the license of PARI/GP and cypari2. See
