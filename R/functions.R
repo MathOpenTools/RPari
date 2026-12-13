@@ -118,6 +118,7 @@ pari_functions <- function(section = NULL) {
 #' @rdname pari_functions
 #' @export
 pari_sections <- function() {
+  check_function_cache()
   if (is.null(.rpari$sections)) {
     # PARI <= 2.17 lists the sections with ?, later versions with ? *.
     for (query in c("?", "? *")) {
@@ -140,7 +141,21 @@ pari_sections <- function() {
   .rpari$sections
 }
 
+# The lists of sections and functions belong to one gp: another program
+# (option rpari.gp) or a new version of it (its file changes) clears them.
+check_function_cache <- function() {
+  path <- gp_path()
+  key <- paste(path, if (nzchar(path)) file.mtime(path))
+  if (!identical(.rpari$functions_key, key)) {
+    .rpari$sections <- NULL
+    .rpari$functions <- NULL
+    .rpari$functions_key <- key
+  }
+  invisible(key)
+}
+
 gp_function_lists <- function() {
+  check_function_cache()
   if (is.null(.rpari$functions)) {
     secs <- pari_sections()$number
     lists <- lapply(secs, function(i) {

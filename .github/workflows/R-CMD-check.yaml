@@ -9,11 +9,15 @@ on:
 jobs:
   R-CMD-check:
     runs-on: ${{ matrix.os }}
-    name: ${{ matrix.os }}
+    name: ${{ matrix.os }}${{ matrix.pari && format(' (PARI/GP {0})', matrix.pari) || '' }}
     strategy:
       fail-fast: false
       matrix:
         os: [ ubuntu-latest, macos-latest, windows-latest ]
+        include:
+          # the oldest PARI/GP of DESCRIPTION: Ubuntu 24.04 packages 2.15
+          - os: ubuntu-24.04
+            pari: "2.15"
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
       R_KEEP_PKG_SOURCE: yes
@@ -23,6 +27,14 @@ jobs:
       - name: Install PARI/GP (Linux)
         if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y pari-gp
+
+      - name: Check the PARI/GP version
+        if: matrix.pari
+        shell: bash
+        run: |
+          v=$(echo 'print(version()[1], ".", version()[2])' | gp -q -f)
+          echo "PARI/GP $v"
+          test "$v" = "${{ matrix.pari }}"
 
       - name: Install PARI/GP (macOS)
         if: runner.os == 'macOS'

@@ -100,6 +100,8 @@ pari_session <- function(x) x$ref$session
 #' }
 pari <- function(x, session = gp_default()) {
   if (inherits(x, "pari")) {
+    # a session given explicitly must be the object's own
+    if (!missing(session)) pari_name(x, session)
     return(x)
   }
   gp(to_gp(x, session), session)
@@ -265,7 +267,49 @@ Math.pari <- function(x, ...) {
       call. = FALSE
     )
   }
-  pari_call(funs[[generic]], x, session = pari_session(x))
+  session <- pari_session(x)
+  extra <- list(...)
+  if (length(extra)) {
+    # the second argument of round() and log(): digits and base
+    second <- unname(c(round = "digits", log = "base")[generic])
+    given <- names(extra)
+    if (is.null(given)) given <- ""
+    if (is.na(second) || length(extra) > 1L || !given %in% c("", second)) {
+      stop(generic, "(): only x is supported for PARI objects",
+        if (!is.na(second)) paste0(" (and ", second, ")"),
+        call. = FALSE
+      )
+    }
+    return(math_second(generic, x, extra[[1L]], session))
+  }
+  pari_call(funs[[generic]], x, session = session)
+}
+
+# round(x, digits) and log(x, base), computed in gp: an exact x stays
+# exact (round to a fraction), a real one stays real.
+math_second <- function(generic, x, arg, session) {
+  name <- pari_name(x, session)
+  if (generic == "log") {
+    return(gp(
+      sprintf("log(%s)/log(%s)", name, to_gp(arg, session)), session
+    ))
+  }
+  whole <- is.numeric(arg) && length(arg) == 1L && is.finite(arg) &&
+    arg == round(arg)
+  if (!whole) {
+    stop("round(): digits must be a whole number", call. = FALSE)
+  }
+  d <- as.integer(arg)
+  if (d == 0L) {
+    return(pari_call("round", x, session = session))
+  }
+  gp(sprintf(
+    paste0(
+      "round(%1$s * 10^(%2$d)) / ",
+      "if(type(%1$s) == \"t_REAL\", 10.^(%2$d), 10^(%2$d))"
+    ),
+    name, d
+  ), session)
 }
 
 #' @export

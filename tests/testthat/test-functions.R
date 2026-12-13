@@ -47,3 +47,13 @@ test_that("pari_help shows gp's help", {
   expect_output(print(P), "P\\$factor")
   expect_error(pari_help("a b"), "not a GP function name")
 })
+
+test_that("the function lists belong to one gp", {
+  pari_sections()
+  key <- .rpari$functions_key
+  expect_false(is.null(.rpari$sections))
+  .rpari$functions_key <- "another gp"
+  check_function_cache()
+  expect_null(.rpari$sections)
+  expect_identical(.rpari$functions_key, key)
+})

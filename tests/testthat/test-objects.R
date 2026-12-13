@@ -86,3 +86,28 @@ test_that("pari_call builds the call and drops NULL arguments", {
   expect_equal(as_r(pari_call("sigma", 12, NULL)), 28)
   expect_error(pari_call("bad name", 1))
 })
+
+test_that("round() and log() take their second argument", {
+  x <- gp("314159/100000")
+  expect_equal(format(round(x, 2)), "157/50")
+  expect_equal(format(round(x, digits = 2)), "157/50")
+  expect_equal(format(round(x)), "3")
+  expect_equal(format(round(gp("1234"), -2)), "1200")
+  expect_equal(as.numeric(round(gp("3.14159"), 2)), 3.14)
+  r <- round(gp("3.14159"), 2)
+  expect_equal(format(pari_call("type", r)), "t_REAL")
+  expect_equal(as.numeric(log(gp("1000"), base = 10)), 3)
+  expect_equal(as.numeric(log(gp("8"), 2)), 3)
+  expect_error(round(x, 1.5), "whole number")
+  expect_error(trunc(x, 2), "only x")
+  expect_error(round(x, foo = 2), "only x")
+})
+
+test_that("pari() checks a session given explicitly", {
+  s <- gp_session()
+  on.exit(gp_stop(s))
+  x <- gp("7")
+  expect_identical(pari(x), x)
+  expect_identical(pari(x, session = gp_default()), x)
+  expect_error(pari(x, session = s), "different gp sessions")
+})
