@@ -1,4 +1,4 @@
-# rpari 0.0.0.9000
+# rpari 0.1.0
 
 * A persistent `gp` session (`gp_session()`, `gp_default()`, `gp_stop()`)
   with a timeout that interrupts long commands and `rpari_error`

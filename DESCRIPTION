@@ -1,6 +1,6 @@
 Package: rpari
 Title: Interface to 'PARI/GP' for Number Theory
-Version: 0.0.0.9000
+Version: 0.1.0
 Authors@R:
     person("Enrique", "Pérez Herrero", , "energycode.org@gmail.com", role = c("aut", "cre"))
 Description: Runs the 'PARI/GP' computer algebra system

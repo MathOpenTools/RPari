@@ -10,7 +10,8 @@ authors:
   - family-names: "Pérez Herrero"
     given-names: "Enrique"
     email: energycode.org@gmail.com
-version: 0.0.0.9000
+version: 0.1.0
+date-released: 2026-12-13
 license: GPL-2.0-or-later
 repository-code: "https://github.com/oeistools/RPari"
 url: "https://github.com/oeistools/RPari"
