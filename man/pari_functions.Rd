@@ -2,28 +2,32 @@
 % Please edit documentation in R/functions.R
 \name{pari_functions}
 \alias{pari_functions}
+\alias{pari_sections}
 \title{List the GP functions}
 \usage{
 pari_functions(section = NULL)
+
+pari_sections()
 }
 \arguments{
-\item{section}{\code{NULL} for every function, or section numbers: 1
-programming, 3 conversions, 4 combinatorics, 5 number theory, 6
-polynomials and series, 7 linear algebra, 8 transcendental functions,
-9 sums and integrals, 10 number fields, 11 algebras, 12 elliptic
-curves, 13 L-functions, 14 hypergeometric motives, 15 modular forms,
-16 modular symbols, 17 graphics.}
+\item{section}{\code{NULL} for every function, or section numbers or
+titles from \code{pari_sections()}. Titles match without regard to case,
+so \code{"elliptic"} selects the elliptic curve functions.}
 }
 \value{
-A sorted character vector.
+\code{pari_functions()}: a sorted character vector.
+\code{pari_sections()}: a data frame with the \code{number} and \code{title} of each
+section that lists functions.
 }
 \description{
-The names of the functions of the gp library, as gp's help lists them
-(\code{?1} to \code{?17}), optionally restricted to some sections.
+\code{pari_sections()} lists the sections of gp's help (\verb{?}), whose numbers
+change between PARI versions; \code{pari_functions()} lists the functions of
+the gp library, all of them or those of some sections.
 }
 \examples{
 if (gp_available()) {
+  pari_sections()
   length(pari_functions())
-  head(pari_functions(section = 12))
+  head(pari_functions(section = "elliptic"))
 }
 }

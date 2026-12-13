@@ -10,5 +10,6 @@
 * Number theory wrappers: `pari_factor()`, `pari_isprime()`,
   `pari_eulerphi()`, `pari_polcyclo()` and 19 more.
 * `P$name(...)` calls any of the ~1,200 GP functions by name, with
-  completion of the names in RStudio; `pari_functions()` lists them by
-  section and `pari_help()` shows gp's help.
+  completion of the names in RStudio; `pari_functions()` lists them,
+  by the help sections of `pari_sections()`, and `pari_help()` shows gp's
+  help.

@@ -23,15 +23,17 @@ test_that("P works with another session", {
 })
 
 test_that("pari_functions lists the GP library", {
+  secs <- pari_sections()
+  expect_s3_class(secs, "data.frame")
+  expect_true(any(grepl("ELLIPTIC", secs$title)))
   f <- pari_functions()
   expect_gt(length(f), 1000)
-  if (length(f) < 1000) {
-    print(substr(gp_section_text(5), 1, 2000))
-  }
   expect_true(all(c("factor", "isprime", "ellinit", "mfinit") %in% f))
-  ell <- pari_functions(section = 12)
+  ell <- pari_functions(section = "elliptic")
   expect_true("ellinit" %in% ell)
   expect_false("mfinit" %in% ell)
+  num <- secs$number[grepl("ELLIPTIC", secs$title)]
+  expect_identical(pari_functions(section = num), ell)
   expect_true("ellap" %in% utils::.DollarNames(P, "^ella"))
 })
 

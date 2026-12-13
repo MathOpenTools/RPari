@@ -70,6 +70,7 @@ print.pari_namespace <- function(x, ...) {
   invisible(x)
 }
 
+#' @importFrom utils .DollarNames
 #' @exportS3Method utils::.DollarNames
 .DollarNames.pari_namespace <- function(x, pattern = "") {
   if (!gp_available()) {
@@ -81,47 +82,79 @@ print.pari_namespace <- function(x, ...) {
 
 #' List the GP functions
 #'
-#' The names of the functions of the gp library, as gp's help lists them
-#' (`?1` to `?17`), optionally restricted to some sections.
+#' `pari_sections()` lists the sections of gp's help (`?`), whose numbers
+#' change between PARI versions; `pari_functions()` lists the functions of
+#' the gp library, all of them or those of some sections.
 #'
-#' @param section `NULL` for every function, or section numbers: 1
-#'   programming, 3 conversions, 4 combinatorics, 5 number theory, 6
-#'   polynomials and series, 7 linear algebra, 8 transcendental functions,
-#'   9 sums and integrals, 10 number fields, 11 algebras, 12 elliptic
-#'   curves, 13 L-functions, 14 hypergeometric motives, 15 modular forms,
-#'   16 modular symbols, 17 graphics.
-#' @return A sorted character vector.
+#' @param section `NULL` for every function, or section numbers or
+#'   titles from `pari_sections()`. Titles match without regard to case,
+#'   so `"elliptic"` selects the elliptic curve functions.
+#' @return `pari_functions()`: a sorted character vector.
+#'   `pari_sections()`: a data frame with the `number` and `title` of each
+#'   section that lists functions.
 #' @export
 #' @examples
 #' if (gp_available()) {
+#'   pari_sections()
 #'   length(pari_functions())
-#'   head(pari_functions(section = 12))
+#'   head(pari_functions(section = "elliptic"))
 #' }
 pari_functions <- function(section = NULL) {
-  if (is.null(.rpari$functions)) {
-    secs <- c(1L, 3:17)
-    lists <- lapply(secs, gp_section)
-    names(lists) <- secs
-    .rpari$functions <- lists
-  }
-  lists <- .rpari$functions
+  lists <- gp_function_lists()
+  secs <- pari_sections()
   if (!is.null(section)) {
-    lists <- lists[intersect(as.character(section), names(lists))]
+    keep <- if (is.numeric(section)) {
+      secs$number %in% section
+    } else {
+      Reduce(`|`, lapply(section, function(p) {
+        grepl(p, secs$title, ignore.case = TRUE)
+      }), FALSE)
+    }
+    lists <- lists[as.character(secs$number[keep])]
   }
   sort(unique(unlist(lists, use.names = FALSE)))
 }
 
-# gp drops the rest of its input after listing a help section (?n), so
-# each section is asked of a short-lived gp of its own.
-gp_section <- function(i) {
-  words <- unlist(strsplit(trimws(gp_section_text(i)), "[[:space:]]+"))
-  words[grepl("^[A-Za-z_][A-Za-z0-9_]*$", words)]
+#' @rdname pari_functions
+#' @export
+pari_sections <- function() {
+  if (is.null(.rpari$sections)) {
+    out <- strsplit(gp_help_text("?"), "\n")[[1]]
+    hit <- regmatches(out, regexec("^\\s*([0-9]+):\\s*(.*\\S)\\s*$", out))
+    hit <- hit[lengths(hit) == 3L]
+    secs <- data.frame(
+      number = as.integer(vapply(hit, `[`, "", 2L)),
+      title = vapply(hit, `[`, "", 3L)
+    )
+    # Not lists of library functions: user functions, operators, people.
+    skip <- grepl("user-defined|OPERATORS|community", secs$title)
+    secs <- secs[!skip, , drop = FALSE]
+    rownames(secs) <- NULL
+    .rpari$sections <- secs
+  }
+  .rpari$sections
 }
 
-gp_section_text <- function(i) {
+gp_function_lists <- function() {
+  if (is.null(.rpari$functions)) {
+    secs <- pari_sections()$number
+    lists <- lapply(secs, function(i) {
+      words <- strsplit(trimws(gp_help_text(sprintf("?%d", i))), "\\s+")
+      words <- unlist(words)
+      words[grepl("^[A-Za-z_][A-Za-z0-9_]*$", words)]
+    })
+    names(lists) <- secs
+    .rpari$functions <- lists
+  }
+  .rpari$functions
+}
+
+# gp drops the rest of its input after listing a help section (?n), so
+# each help page is asked of a short-lived gp of its own.
+gp_help_text <- function(query) {
   input <- tempfile()
   on.exit(unlink(input))
-  writeLines(c(sprintf("?%d", i), "\\q"), input)
+  writeLines(c(query, "\\q"), input)
   res <- processx::run(
     gp_path(), c("-q", "-f", "-D", "colors=no", "-D", "readline=0"),
     stdin = input, stderr_to_stdout = TRUE, error_on_status = FALSE,
