@@ -94,3 +94,6 @@ draft/
 *.Rcheck/
 *.tar.gz
 _site/
+
+# Vignettes as PDF (make pdf): local copies only
+/pdf/

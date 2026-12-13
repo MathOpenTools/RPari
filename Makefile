@@ -7,7 +7,7 @@ KIND := r
 SHELL := bash
 .SHELLFLAGS := -eu -o pipefail -c
 .DEFAULT_GOAL := help
-.PHONY: help setup format lint test check docs build clean release
+.PHONY: help setup format lint test check docs pdf build clean release
 
 # project.mk may set any *_CMD below (empty = "not applicable") and add targets
 -include project.mk
@@ -57,6 +57,16 @@ DOCS_CMD    ?= bib=docs/references.bib; \
                  cp $$bib inst/REFERENCES.bib; fi; \
                $(R) 'devtools::document()'
 BUILD_CMD   ?= $(R) 'devtools::build()'
+# The vignettes and articles as PDF, in pdf/: local copies, out of git
+# and of the package. Installs the package first, so
+# the PDFs show the current code.
+PDF_CMD     ?= $(R) 'devtools::install(quick = TRUE, quiet = TRUE, \
+               upgrade = FALSE)' && \
+               $(R) 'for (f in Sys.glob(c("vignettes/*.Rmd", \
+               "vignettes/articles/*.Rmd"))) rmarkdown::render(f, \
+               rmarkdown::pdf_document(latex_engine = "xelatex"), \
+               output_dir = "pdf", envir = new.env(), quiet = TRUE)' && \
+               rm -f vignettes/*.tex vignettes/articles/*.tex && ls pdf
 CLEAN_CMD   ?= rm -rf *.Rcheck ..Rcheck *.tar.gz
 VERSION_CMD ?= $(R) 'desc::desc_set_version("$(VERSION)")'
 endif
@@ -149,6 +159,9 @@ check: lint test ## lint + test (+ R CMD check --as-cran in R)
 
 docs: ## Build the documentation
 	$(call step,docs,DOCS_CMD)
+
+pdf: ## The documentation as PDF, kept out of git (R: the vignettes)
+	$(call step,pdf,PDF_CMD)
 
 build: ## Build the package, book or PDF
 	$(call step,build,BUILD_CMD)
