@@ -1,15 +1,3 @@
-# rpari (development version)
-
-* `round(x, digits)` and `log(x, base)` use their second argument on
-  `pari` objects; before, it was silently dropped. Exact values stay
-  exact and reals stay real; other extra arguments are an error.
-* `pari(x, session = s)` checks that a `pari` object belongs to `s`.
-* The lists of `pari_functions()` and `pari_sections()` are read again
-  when the `gp` program or its version changes.
-* CI also checks the oldest supported PARI/GP, 2.15.
-* A hex logo (`man/figures/logo.png`), in the README and the pkgdown
-  site, with its favicons.
-
 # rpari 0.1.0
 
 * A persistent `gp` session (`gp_session()`, `gp_default()`, `gp_stop()`)
@@ -28,3 +16,10 @@
 * Windows: gp's `\r\n` line endings are read correctly. A timeout sends
   CTRL+BREAK, which may end gp there; the error then says that the
   session stopped, and the default session starts again on the next call.
+* Math functions on `pari` objects take `round(x, digits)` and
+  `log(x, base)`; exact values stay exact and reals stay real.
+* `pari(x, session = s)` checks that a `pari` object belongs to `s`.
+* The lists of `pari_functions()` and `pari_sections()` are read again
+  when the `gp` program or its version changes.
+* Tested with PARI/GP 2.15, the oldest supported version, and later.
+* A hex logo, in the README and the pkgdown site, with its favicons.
