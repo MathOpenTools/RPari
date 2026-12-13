@@ -23,3 +23,5 @@
 ^_site$
 ^bench$
 ^assets$
+^CONTRIBUTING\.md$
+^SECURITY\.md$
