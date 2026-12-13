@@ -93,4 +93,4 @@ draft/
 .Rproj.user/
 *.Rcheck/
 *.tar.gz
-docs/
+_site/

@@ -1,4 +1,5 @@
 url: https://oeistools.github.io/RPari/
+destination: _site
 
 template:
   bootstrap: 5

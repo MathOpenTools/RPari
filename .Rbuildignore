@@ -20,3 +20,4 @@
 ^\.Rproj\.user$
 ^TODO\.md$
 ^vignettes/articles$
+^_site$
