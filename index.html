@@ -12,6 +12,7 @@
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="rpari: PARI/GP from R">
 <meta name="description" content="Runs the PARI/GP computer algebra system &lt;https://pari.math.u-bordeaux.fr/&gt; from R through a persistent gp session: PARI objects stay in gp and are converted to R types on request (integers, gmp big numbers, vectors, matrices).">
 <meta property="og:description" content="Runs the PARI/GP computer algebra system &lt;https://pari.math.u-bordeaux.fr/&gt; from R through a persistent gp session: PARI objects stay in gp and are converted to R types on request (integers, gmp big numbers, vectors, matrices).">
+<meta property="og:image" content="https://oeistools.github.io/RPari/logo.png">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -55,8 +56,10 @@
 </nav><div class="container template-home">
 <div class="row">
   <main id="main" class="col-md-9"><div class="section level1">
-<div class="page-header"><h1 id="rpari">rpari<a class="anchor" aria-label="anchor" href="#rpari"></a>
-</h1></div>
+<div class="page-header">
+<img src="logo.png" class="logo" alt=""><h1 id="rpari-">rpari <a class="anchor" aria-label="anchor" href="#rpari-"></a>
+</h1>
+</div>
 <p><a href="https://github.com/oeistools/RPari/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/oeistools/RPari/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></a> <a href="https://github.com/oeistools/RPari/actions/workflows/lint.yaml" class="external-link"><img src="https://github.com/oeistools/RPari/actions/workflows/lint.yaml/badge.svg" alt="lint"></a> <a href="https://cran.r-project.org/" class="external-link"><img src="https://img.shields.io/badge/R-%3E%3D%204.1.0-blue" alt="R"></a> <a href="https://github.com/oeistools/RPari/blob/main/LICENSE" class="external-link"><img src="https://img.shields.io/badge/license-GPL--2.0--or--later-blue" alt="License: GPL v2+"></a></p>
 <p><strong>rpari</strong> brings <a href="https://pari.math.u-bordeaux.fr/" class="external-link">PARI/GP</a>, the computer algebra system for number theory, to R. Factor 100-digit integers, prove primality, work with polynomials, <code>Mod</code> values, number fields, elliptic curves and modular forms, and get the results back as R integers, <code>gmp</code> big numbers, vectors and matrices.</p>
 <p>It follows the design of <a href="https://github.com/sagemath/cypari2" class="external-link">cypari2</a>, the PARI interface of SageMath: results are <strong>references to PARI values</strong>, arithmetic on them happens in PARI, and nothing is converted (or rounded) until you ask.</p>
