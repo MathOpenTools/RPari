@@ -26,6 +26,8 @@
 - `P$name(...)` calls any of the ~1,200 GP functions by name, with
   completion of the names in RStudio;
   [`pari_functions()`](https://oeistools.github.io/RPari/reference/pari_functions.md)
-  lists them by section and
+  lists them, by the help sections of
+  [`pari_sections()`](https://oeistools.github.io/RPari/reference/pari_functions.md),
+  and
   [`pari_help()`](https://oeistools.github.io/RPari/reference/pari_help.md)
   shows gp’s help.

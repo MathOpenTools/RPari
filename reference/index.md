@@ -13,6 +13,7 @@ Run GP code and keep the results as PARI objects.
 - [`P`](https://oeistools.github.io/RPari/reference/P.md) : Every GP
   function, by name
 - [`pari_functions()`](https://oeistools.github.io/RPari/reference/pari_functions.md)
+  [`pari_sections()`](https://oeistools.github.io/RPari/reference/pari_functions.md)
   : List the GP functions
 - [`pari_help()`](https://oeistools.github.io/RPari/reference/pari_help.md)
   : Help on a GP function

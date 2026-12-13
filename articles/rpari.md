@@ -49,18 +49,38 @@ as_r(pari_divisors(360))
 
 ## Calling any GP function
 
-The `pari_*` wrappers cover common number theory functions;
-[`pari_call()`](https://oeistools.github.io/RPari/reference/pari_call.md)
-calls any other GP function by name, and
-[`gp_run()`](https://oeistools.github.io/RPari/reference/gp_run.md)
-defines new ones.
+The `pari_*` wrappers cover common number theory functions. Every other
+GP function is reached through `P`: `P$name(...)` calls the GP function
+`name`, like `pari.name(...)` in cypari2, and `P$` completes the names
+in RStudio.
+[`pari_help()`](https://oeistools.github.io/RPari/reference/pari_help.md)
+shows gp’s help and
+[`pari_functions()`](https://oeistools.github.io/RPari/reference/pari_functions.md)
+lists the functions, by section if you like (see
+[`pari_sections()`](https://oeistools.github.io/RPari/reference/pari_functions.md)):
 
 ``` r
 
-pari_call("znprimroot", 23)
+P$znprimroot(23)
 #> Mod(5, 23)
-pari_call("quadclassunit", -47)
+P$quadclassunit(-47)
 #> [5, [5], [Qfb(2, 1, 6)], 1]
+pari_help("quadclassunit")
+#> quadclassunit(D,{flag=0},{tech=[]}): compute the structure of the class group 
+#> and the regulator of the quadratic field of discriminant D. See manual for the 
+#> optional technical parameters.
+head(pari_functions(section = "elliptic"), 10)
+#>  [1] "ell2cover"       "elladd"          "ellak"           "ellan"          
+#>  [5] "ellanalyticrank" "ellap"           "ellbil"          "ellbsd"         
+#>  [9] "ellcard"         "ellchangecurve"
+```
+
+`pari_call("name", ...)` does the same as `P$name(...)` when the name is
+in a variable.
+[`gp_run()`](https://oeistools.github.io/RPari/reference/gp_run.md)
+defines new GP functions:
+
+``` r
 
 gp_run("rad(n) = factorback(factor(n)[, 1])")
 as_r(gp("vector(12, n, rad(n))"))

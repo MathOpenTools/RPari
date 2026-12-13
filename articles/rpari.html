@@ -108,15 +108,30 @@ installed:</p>
 <h2 id="calling-any-gp-function">Calling any GP function<a class="anchor" aria-label="anchor" href="#calling-any-gp-function"></a>
 </h2>
 <p>The <code>pari_*</code> wrappers cover common number theory
-functions; <code><a href="../reference/pari_call.html">pari_call()</a></code> calls any other GP function by name,
-and <code><a href="../reference/gp_run.html">gp_run()</a></code> defines new ones.</p>
+functions. Every other GP function is reached through <code>P</code>:
+<code>P$name(...)</code> calls the GP function <code>name</code>, like
+<code>pari.name(...)</code> in cypari2, and <code>P$</code> completes
+the names in RStudio. <code><a href="../reference/pari_help.html">pari_help()</a></code> shows gp’s help and
+<code><a href="../reference/pari_functions.html">pari_functions()</a></code> lists the functions, by section if you
+like (see <code><a href="../reference/pari_functions.html">pari_sections()</a></code>):</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/pari_call.html">pari_call</a></span><span class="op">(</span><span class="st">"znprimroot"</span>, <span class="fl">23</span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="va">P</span><span class="op">$</span><span class="fu">znprimroot</span><span class="op">(</span><span class="fl">23</span><span class="op">)</span></span>
 <span><span class="co">#&gt; Mod(5, 23)</span></span>
-<span><span class="fu"><a href="../reference/pari_call.html">pari_call</a></span><span class="op">(</span><span class="st">"quadclassunit"</span>, <span class="op">-</span><span class="fl">47</span><span class="op">)</span></span>
+<span><span class="va">P</span><span class="op">$</span><span class="fu">quadclassunit</span><span class="op">(</span><span class="op">-</span><span class="fl">47</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [5, [5], [Qfb(2, 1, 6)], 1]</span></span>
-<span></span>
-<span><span class="fu"><a href="../reference/gp_run.html">gp_run</a></span><span class="op">(</span><span class="st">"rad(n) = factorback(factor(n)[, 1])"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="../reference/pari_help.html">pari_help</a></span><span class="op">(</span><span class="st">"quadclassunit"</span><span class="op">)</span></span>
+<span><span class="co">#&gt; quadclassunit(D,{flag=0},{tech=[]}): compute the structure of the class group </span></span>
+<span><span class="co">#&gt; and the regulator of the quadratic field of discriminant D. See manual for the </span></span>
+<span><span class="co">#&gt; optional technical parameters.</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="fu"><a href="../reference/pari_functions.html">pari_functions</a></span><span class="op">(</span>section <span class="op">=</span> <span class="st">"elliptic"</span><span class="op">)</span>, <span class="fl">10</span><span class="op">)</span></span>
+<span><span class="co">#&gt;  [1] "ell2cover"       "elladd"          "ellak"           "ellan"          </span></span>
+<span><span class="co">#&gt;  [5] "ellanalyticrank" "ellap"           "ellbil"          "ellbsd"         </span></span>
+<span><span class="co">#&gt;  [9] "ellcard"         "ellchangecurve"</span></span></code></pre></div>
+<p><code>pari_call("name", ...)</code> does the same as
+<code>P$name(...)</code> when the name is in a variable.
+<code><a href="../reference/gp_run.html">gp_run()</a></code> defines new GP functions:</p>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/gp_run.html">gp_run</a></span><span class="op">(</span><span class="st">"rad(n) = factorback(factor(n)[, 1])"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/as_r.html">as_r</a></span><span class="op">(</span><span class="fu"><a href="../reference/gp.html">gp</a></span><span class="op">(</span><span class="st">"vector(12, n, rad(n))"</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;  [1]  1  2  3  2  5  6  7  2  3 10 11  6</span></span></code></pre></div>
 </div>
@@ -127,12 +142,12 @@ and <code><a href="../reference/gp_run.html">gp_run()</a></code> defines new one
 are the Mersenne exponents, sequence <a href="https://oeis.org/A000043" class="external-link">A000043</a> of the OEIS (OEIS Foundation
 Inc., 2026). The search runs in <code>gp</code>; only the result comes
 back to R.</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">mersenne</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gp.html">gp</a></span><span class="op">(</span><span class="st">"select(p -&gt; ispseudoprime(2^p - 1), primes(40))"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="../reference/as_r.html">as_r</a></span><span class="op">(</span><span class="va">mersenne</span><span class="op">)</span></span>
 <span><span class="co">#&gt;  [1]   2   3   5   7  13  17  19  31  61  89 107 127</span></span></code></pre></div>
 <p>The same terms can be checked one by one from R:</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">2</span>, <span class="fl">3</span>, <span class="fl">5</span>, <span class="fl">7</span>, <span class="fl">11</span>, <span class="fl">13</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">vapply</a></span><span class="op">(</span><span class="va">p</span>, <span class="kw">function</span><span class="op">(</span><span class="va">k</span><span class="op">)</span> <span class="fu"><a href="../reference/pari_wrappers.html">pari_isprime</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"2^%d - 1"</span>, <span class="va">k</span><span class="op">)</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/logical.html" class="external-link">logical</a></span><span class="op">(</span><span class="fl">1</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1]  TRUE  TRUE  TRUE  TRUE FALSE  TRUE</span></span></code></pre></div>
@@ -143,7 +158,7 @@ back to R.</p>
 <p>Each call uses the default session unless one is given. A GP error
 becomes an R error of class <code>rpari_error</code>, and the session
 goes on:</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">s</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gp_session.html">gp_session</a></span><span class="op">(</span>timeout <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span>
 <span><span class="kw"><a href="https://rdrr.io/r/base/conditions.html" class="external-link">tryCatch</a></span><span class="op">(</span><span class="fu"><a href="../reference/gp.html">gp</a></span><span class="op">(</span><span class="st">"1/0"</span>, <span class="va">s</span><span class="op">)</span>, rpari_error <span class="op">=</span> <span class="va">conditionMessage</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "PARI/GP error: _/_: impossible inverse in gdiv: 0."</span></span>
