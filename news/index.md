@@ -1,20 +1,5 @@
 # Changelog
 
-## rpari (development version)
-
-- `round(x, digits)` and `log(x, base)` use their second argument on
-  `pari` objects; before, it was silently dropped. Exact values stay
-  exact and reals stay real; other extra arguments are an error.
-- `pari(x, session = s)` checks that a `pari` object belongs to `s`.
-- The lists of
-  [`pari_functions()`](https://oeistools.github.io/RPari/reference/pari_functions.md)
-  and
-  [`pari_sections()`](https://oeistools.github.io/RPari/reference/pari_functions.md)
-  are read again when the `gp` program or its version changes.
-- CI also checks the oldest supported PARI/GP, 2.15.
-- A hex logo (`man/figures/logo.png`), in the README and the pkgdown
-  site, with its favicons.
-
 ## rpari 0.1.0
 
 - A persistent `gp` session
@@ -50,3 +35,13 @@
   CTRL+BREAK, which may end gp there; the error then says that the
   session stopped, and the default session starts again on the next
   call.
+- Math functions on `pari` objects take `round(x, digits)` and
+  `log(x, base)`; exact values stay exact and reals stay real.
+- `pari(x, session = s)` checks that a `pari` object belongs to `s`.
+- The lists of
+  [`pari_functions()`](https://oeistools.github.io/RPari/reference/pari_functions.md)
+  and
+  [`pari_sections()`](https://oeistools.github.io/RPari/reference/pari_functions.md)
+  are read again when the `gp` program or its version changes.
+- Tested with PARI/GP 2.15, the oldest supported version, and later.
+- A hex logo, in the README and the pkgdown site, with its favicons.

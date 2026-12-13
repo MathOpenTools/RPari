@@ -39,16 +39,6 @@
     </div>
 
     <div class="section level2">
-<h2 class="pkg-version" data-toc-text="development version" id="rpari-development-version">rpari (development version)<a class="anchor" aria-label="anchor" href="#rpari-development-version"></a></h2>
-<ul><li>
-<code>round(x, digits)</code> and <code>log(x, base)</code> use their second argument on <code>pari</code> objects; before, it was silently dropped. Exact values stay exact and reals stay real; other extra arguments are an error.</li>
-<li>
-<code>pari(x, session = s)</code> checks that a <code>pari</code> object belongs to <code>s</code>.</li>
-<li>The lists of <code><a href="../reference/pari_functions.html">pari_functions()</a></code> and <code><a href="../reference/pari_functions.html">pari_sections()</a></code> are read again when the <code>gp</code> program or its version changes.</li>
-<li>CI also checks the oldest supported PARI/GP, 2.15.</li>
-<li>A hex logo (<code>man/figures/logo.png</code>), in the README and the pkgdown site, with its favicons.</li>
-</ul></div>
-    <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.0" id="rpari-010">rpari 0.1.0<a class="anchor" aria-label="anchor" href="#rpari-010"></a></h2>
 <ul><li>A persistent <code>gp</code> session (<code><a href="../reference/gp_session.html">gp_session()</a></code>, <code><a href="../reference/gp_default.html">gp_default()</a></code>, <code><a href="../reference/gp_stop.html">gp_stop()</a></code>) with a timeout that interrupts long commands and <code>rpari_error</code> conditions for GP errors.</li>
 <li>
@@ -59,9 +49,14 @@
 <li>
 <code>P$name(...)</code> calls any of the ~1,200 GP functions by name, with completion of the names in RStudio; <code><a href="../reference/pari_functions.html">pari_functions()</a></code> lists them, by the help sections of <code><a href="../reference/pari_functions.html">pari_sections()</a></code>, and <code><a href="../reference/pari_help.html">pari_help()</a></code> shows gp’s help.</li>
 <li>Windows: gp’s <code>\r\n</code> line endings are read correctly. A timeout sends CTRL+BREAK, which may end gp there; the error then says that the session stopped, and the default session starts again on the next call.</li>
+<li>Math functions on <code>pari</code> objects take <code>round(x, digits)</code> and <code>log(x, base)</code>; exact values stay exact and reals stay real.</li>
+<li>
+<code>pari(x, session = s)</code> checks that a <code>pari</code> object belongs to <code>s</code>.</li>
+<li>The lists of <code><a href="../reference/pari_functions.html">pari_functions()</a></code> and <code><a href="../reference/pari_functions.html">pari_sections()</a></code> are read again when the <code>gp</code> program or its version changes.</li>
+<li>Tested with PARI/GP 2.15, the oldest supported version, and later.</li>
+<li>A hex logo, in the README and the pkgdown site, with its favicons.</li>
 </ul></div>
-  </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
-    </nav></aside></div>
+  </main></div>
 
 
     <footer><div class="pkgdown-footer-left">
