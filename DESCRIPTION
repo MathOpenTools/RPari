@@ -23,5 +23,6 @@ VignetteBuilder: knitr
 Config/testthat/edition: 3
 Config/roxygen2/version: 8.1.2
 SystemRequirements: PARI/GP (>= 2.15)
-URL: https://oeistools.github.io/RPari/, https://github.com/oeistools/RPari
-BugReports: https://github.com/oeistools/RPari/issues
+URL: https://mathopentools.github.io/RPari/,
+    https://github.com/MathOpenTools/RPari
+BugReports: https://github.com/MathOpenTools/RPari/issues

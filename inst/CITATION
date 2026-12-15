@@ -6,10 +6,10 @@ bibentry(
   ),
   year = "2026",
   note = paste("R package version", meta$Version),
-  url = "https://github.com/oeistools/RPari",
+  url = "https://github.com/MathOpenTools/RPari",
   textVersion = paste0(
     "Pérez Herrero E (2026). rpari: Interface to PARI/GP for Number ",
     "Theory. R package version ", meta$Version, ". ",
-    "https://github.com/oeistools/RPari"
+    "https://github.com/MathOpenTools/RPari"
   )
 )

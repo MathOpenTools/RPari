@@ -21,9 +21,9 @@ rule of \code{\link[=as_r]{as_r()}}).
 \seealso{
 Useful links:
 \itemize{
-  \item \url{https://oeistools.github.io/RPari/}
-  \item \url{https://github.com/oeistools/RPari}
-  \item Report bugs at \url{https://github.com/oeistools/RPari/issues}
+  \item \url{https://mathopentools.github.io/RPari/}
+  \item \url{https://github.com/MathOpenTools/RPari}
+  \item Report bugs at \url{https://github.com/MathOpenTools/RPari/issues}
 }
 
 }

@@ -11,10 +11,10 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
 
 # rpari <img src="man/figures/logo.png" align="right" height="139" alt="rpari logo" />
 
-[![R-CMD-check](https://github.com/oeistools/RPari/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/oeistools/RPari/actions/workflows/R-CMD-check.yaml)
-[![lint](https://github.com/oeistools/RPari/actions/workflows/lint.yaml/badge.svg)](https://github.com/oeistools/RPari/actions/workflows/lint.yaml)
+[![R-CMD-check](https://github.com/MathOpenTools/RPari/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/MathOpenTools/RPari/actions/workflows/R-CMD-check.yaml)
+[![lint](https://github.com/MathOpenTools/RPari/actions/workflows/lint.yaml/badge.svg)](https://github.com/MathOpenTools/RPari/actions/workflows/lint.yaml)
 [![R](https://img.shields.io/badge/R-%3E%3D%204.1.0-blue)](https://cran.r-project.org/)
-[![License: GPL v2+](https://img.shields.io/badge/license-GPL--2.0--or--later-blue)](https://github.com/oeistools/RPari/blob/main/LICENSE)
+[![License: GPL v2+](https://img.shields.io/badge/license-GPL--2.0--or--later-blue)](https://github.com/MathOpenTools/RPari/blob/main/LICENSE)
 
 **rpari** brings [PARI/GP](https://pari.math.u-bordeaux.fr/), the
 computer algebra system for number theory, to R. Factor 100-digit
@@ -27,7 +27,7 @@ the PARI interface of SageMath: results are **references to PARI
 values**, arithmetic on them happens in PARI, and nothing is converted
 (or rounded) until you ask.
 
-Documentation: **<https://oeistools.github.io/RPari/>**
+Documentation: **<https://mathopentools.github.io/RPari/>**
 
 ## Why rpari
 
@@ -58,7 +58,7 @@ Then install rpari from GitHub:
 
 ```r
 # install.packages("pak")
-pak::pak("oeistools/RPari")
+pak::pak("MathOpenTools/RPari")
 ```
 
 If `gp` is not on the `PATH`, set `options(rpari.gp = "/path/to/gp")` or
@@ -140,11 +140,11 @@ gp_stop(s)
 
 ## Documentation
 
-- [Getting started](https://oeistools.github.io/RPari/articles/rpari.html)
-- [Converting between PARI and R](https://oeistools.github.io/RPari/articles/conversion.html)
-- [Sessions, errors and performance](https://oeistools.github.io/RPari/articles/sessions.html)
-- [rpari for cypari2 users](https://oeistools.github.io/RPari/articles/cypari2.html)
-- [Function reference](https://oeistools.github.io/RPari/reference/)
+- [Getting started](https://mathopentools.github.io/RPari/articles/rpari.html)
+- [Converting between PARI and R](https://mathopentools.github.io/RPari/articles/conversion.html)
+- [Sessions, errors and performance](https://mathopentools.github.io/RPari/articles/sessions.html)
+- [rpari for cypari2 users](https://mathopentools.github.io/RPari/articles/cypari2.html)
+- [Function reference](https://mathopentools.github.io/RPari/reference/)
 
 ## How it works
 
@@ -165,7 +165,7 @@ like cypari2, is planned as an option.
   [SageMath](https://www.sagemath.org/): PARI from Python.
 - [gmp](https://cran.r-project.org/package=gmp): big integers and
   rationals in R, used by rpari for conversion.
-- [oeis.tools](https://github.com/oeistools/oeis-tools-R): the On-Line
+- [oeis.tools](https://github.com/MathOpenTools/oeis-tools-R): the On-Line
   Encyclopedia of Integer Sequences from R.
 
 ## Citation
