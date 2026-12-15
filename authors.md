@@ -2,7 +2,9 @@
 
 ## Authors
 
-- **Enrique Pérez Herrero**. Author, maintainer.
+- **Enrique Pérez Herrero**. Author, maintainer, copyright holder.
+
+- **MathOpenTools**. Copyright holder.
 
 ## Citation
 
