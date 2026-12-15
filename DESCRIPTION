@@ -1,13 +1,17 @@
 Package: rpari
 Title: Interface to 'PARI/GP' for Number Theory
 Version: 0.1.0
-Authors@R:
-    person("Enrique", "Pérez Herrero", , "energycode.org@gmail.com", role = c("aut", "cre"))
+Authors@R: c(
+    person("Enrique", "Pérez Herrero", , "energycode.org@gmail.com",
+           role = c("aut", "cre", "cph")),
+    person("MathOpenTools", role = "cph")
+  )
 Description: Runs the 'PARI/GP' computer algebra system
     <https://pari.math.u-bordeaux.fr/> from R through a persistent 'gp'
     session: PARI objects stay in 'gp' and are converted to R types on
     request (integers, 'gmp' big numbers, vectors, matrices).
 License: GPL (>= 2)
+Copyright: See file inst/COPYRIGHTS.
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 Imports:
