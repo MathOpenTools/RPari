@@ -2,18 +2,20 @@ name: R-CMD-check
 
 on:
   push:
-    branches: [ main, 'ci-*' ]
+    branches: [main, 'ci-*']
   pull_request:
-    branches: [ main ]
+    branches: [main]
 
 jobs:
   R-CMD-check:
     runs-on: ${{ matrix.os }}
-    name: ${{ matrix.os }}${{ matrix.pari && format(' (PARI/GP {0})', matrix.pari) || '' }}
+    name: >-
+      ${{ matrix.os }}${{ matrix.pari &&
+      format(' (PARI/GP {0})', matrix.pari) || '' }}
     strategy:
       fail-fast: false
       matrix:
-        os: [ ubuntu-latest, macos-latest, windows-latest ]
+        os: [ubuntu-latest, macos-latest, windows-latest]
         include:
           # the oldest PARI/GP of DESCRIPTION: Ubuntu 24.04 packages 2.15
           - os: ubuntu-24.04
@@ -49,8 +51,8 @@ jobs:
           mkdir -p "$dir"
           curl -sSfLo "$dir/gp.exe" \
             https://pari.math.u-bordeaux.fr/pub/pari/windows/gp64-2-19-1.exe
-          echo "1dd6a5a72fb8ecbbabe112281236fb1e19264501040e500109469b6cc07efccd  $dir/gp.exe" \
-            | sha256sum -c -
+          sum=1dd6a5a72fb8ecbbabe112281236fb1e19264501040e500109469b6cc07efccd
+          echo "$sum  $dir/gp.exe" | sha256sum -c -
           echo "$dir" >> "$GITHUB_PATH"
           echo 'print(version())' | "$dir/gp.exe" -q -f
 
