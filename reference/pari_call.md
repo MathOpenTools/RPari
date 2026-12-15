@@ -1,7 +1,7 @@
 # Call a PARI/GP function
 
 Calls the GP function `fun` with the arguments converted by
-[`pari()`](https://oeistools.github.io/RPari/reference/pari.md).
+[`pari()`](https://mathopentools.github.io/RPari/reference/pari.md).
 
 ## Usage
 

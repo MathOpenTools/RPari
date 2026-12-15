@@ -17,9 +17,9 @@ gp_string(x)
 ## Value
 
 GP code for the string `x`, quoted and escaped, for use in
-[`gp()`](https://oeistools.github.io/RPari/reference/gp.md),
-[`pari()`](https://oeistools.github.io/RPari/reference/pari.md) or
-[`pari_call()`](https://oeistools.github.io/RPari/reference/pari_call.md).
+[`gp()`](https://mathopentools.github.io/RPari/reference/gp.md),
+[`pari()`](https://mathopentools.github.io/RPari/reference/pari.md) or
+[`pari_call()`](https://mathopentools.github.io/RPari/reference/pari_call.md).
 
 ## Examples
 

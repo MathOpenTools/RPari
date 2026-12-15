@@ -6,10 +6,10 @@ library(rpari)
 ```
 
 Values cross between R and gp in two directions:
-[`pari()`](https://oeistools.github.io/RPari/reference/pari.md) (and
+[`pari()`](https://mathopentools.github.io/RPari/reference/pari.md) (and
 every function that takes arguments) writes R values as GP code, and
-[`as_r()`](https://oeistools.github.io/RPari/reference/as_r.md) reads a
-PARI value back into R. Values stay in gp in between, so a long
+[`as_r()`](https://mathopentools.github.io/RPari/reference/as_r.md)
+reads a PARI value back into R. Values stay in gp in between, so a long
 computation never loses precision on the way.
 
 ## From R to PARI
@@ -42,7 +42,7 @@ pari("Mod(3, 7)^100")
 Text is taken as GP code because that is how most values are written in
 GP: polynomials, [`Mod()`](https://rdrr.io/r/base/complex.html),
 `quadgen()`, `x + O(x^10)`. For a GP string, use
-[`gp_string()`](https://oeistools.github.io/RPari/reference/gp_string.md):
+[`gp_string()`](https://mathopentools.github.io/RPari/reference/gp_string.md):
 
 ``` r
 

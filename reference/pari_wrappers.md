@@ -2,7 +2,7 @@
 
 Thin wrappers around the PARI/GP functions of the same name without the
 `pari_` prefix. Arguments are converted with the same rules as
-[`pari_call()`](https://oeistools.github.io/RPari/reference/pari_call.md):
+[`pari_call()`](https://mathopentools.github.io/RPari/reference/pari_call.md):
 numbers, `gmp` big integers and rationals, `pari` objects, and character
 strings, which are taken as GP code. `NULL` optional arguments are left
 out, so GP uses its own defaults.
@@ -70,7 +70,7 @@ pari_polcyclo(n, v = NULL, session = gp_default())
 - session:
 
   A
-  [`gp_session()`](https://oeistools.github.io/RPari/reference/gp_session.md);
+  [`gp_session()`](https://mathopentools.github.io/RPari/reference/gp_session.md);
   the default session if missing.
 
 - flag:
@@ -84,7 +84,7 @@ pari_polcyclo(n, v = NULL, session = gp_default())
 ## Value
 
 A `pari` object; use
-[`as_r()`](https://oeistools.github.io/RPari/reference/as_r.md) to
+[`as_r()`](https://mathopentools.github.io/RPari/reference/as_r.md) to
 convert it. The predicates (`pari_isprime()`, `pari_ispseudoprime()`,
 `pari_issquarefree()`) return an R logical.
 
@@ -118,7 +118,7 @@ convert it. The predicates (`pari_isprime()`, `pari_ispseudoprime()`,
 | `pari_polcyclo(n, v)` | `polcyclo` | `n`-th cyclotomic polynomial |
 
 Any other GP function is available with
-[`pari_call()`](https://oeistools.github.io/RPari/reference/pari_call.md).
+[`pari_call()`](https://mathopentools.github.io/RPari/reference/pari_call.md).
 
 ## References
 

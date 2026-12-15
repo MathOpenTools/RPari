@@ -1,16 +1,17 @@
 # Contributing to rpari
 
 Thank you for helping. Bug reports, ideas and pull requests are welcome
-on [GitHub](https://github.com/oeistools/RPari).
+on [GitHub](https://github.com/MathOpenTools/RPari).
 
 ## Reporting a bug or asking for a feature
 
-Open an [issue](https://github.com/oeistools/RPari/issues/new/choose)
-with a small example that shows the problem, what you expected and what
+Open an
+[issue](https://github.com/MathOpenTools/RPari/issues/new/choose) with a
+small example that shows the problem, what you expected and what
 happened, and your operating system and R version
 ([`sessionInfo()`](https://rdrr.io/r/utils/sessionInfo.html)). Security
 problems are not reported in issues: see
-[SECURITY.md](https://oeistools.github.io/RPari/SECURITY.md).
+[SECURITY.md](https://mathopentools.github.io/RPari/SECURITY.md).
 
 ## Changing the code
 
@@ -30,4 +31,4 @@ Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`,
 ## Code of conduct
 
 Everyone taking part is expected to follow the [code of
-conduct](https://github.com/oeistools/.github/blob/main/CODE_OF_CONDUCT.md).
+conduct](https://github.com/MathOpenTools/.github/blob/main/CODE_OF_CONDUCT.md).

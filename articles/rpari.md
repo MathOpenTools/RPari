@@ -30,8 +30,8 @@ x %% pari("59649589127497217")
 Written as an R number, `59649589127497217` would be rounded to a double
 before reaching `gp`; `rpari` warns when that happens.
 
-[`as_r()`](https://oeistools.github.io/RPari/reference/as_r.md) converts
-a value to R. Big integers become
+[`as_r()`](https://mathopentools.github.io/RPari/reference/as_r.md)
+converts a value to R. Big integers become
 [`gmp::bigz`](https://rdrr.io/pkg/gmp/man/biginteger.html) when the
 `gmp` package is installed:
 
@@ -54,11 +54,11 @@ The `pari_*` wrappers cover common number theory functions. Every other
 GP function is reached through `P`: `P$name(...)` calls the GP function
 `name`, like `pari.name(...)` in cypari2, and `P$` completes the names
 in RStudio.
-[`pari_help()`](https://oeistools.github.io/RPari/reference/pari_help.md)
+[`pari_help()`](https://mathopentools.github.io/RPari/reference/pari_help.md)
 shows gp’s help and
-[`pari_functions()`](https://oeistools.github.io/RPari/reference/pari_functions.md)
+[`pari_functions()`](https://mathopentools.github.io/RPari/reference/pari_functions.md)
 lists the functions, by section if you like (see
-[`pari_sections()`](https://oeistools.github.io/RPari/reference/pari_functions.md)):
+[`pari_sections()`](https://mathopentools.github.io/RPari/reference/pari_functions.md)):
 
 ``` r
 
@@ -78,7 +78,7 @@ head(pari_functions(section = "elliptic"), 10)
 
 `pari_call("name", ...)` does the same as `P$name(...)` when the name is
 in a variable.
-[`gp_run()`](https://oeistools.github.io/RPari/reference/gp_run.md)
+[`gp_run()`](https://mathopentools.github.io/RPari/reference/gp_run.md)
 defines new GP functions:
 
 ``` r

@@ -1,10 +1,10 @@
 # rpari
 
-[![R-CMD-check](https://github.com/oeistools/RPari/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/oeistools/RPari/actions/workflows/R-CMD-check.yaml)
-[![lint](https://github.com/oeistools/RPari/actions/workflows/lint.yaml/badge.svg)](https://github.com/oeistools/RPari/actions/workflows/lint.yaml)
+[![R-CMD-check](https://github.com/MathOpenTools/RPari/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/MathOpenTools/RPari/actions/workflows/R-CMD-check.yaml)
+[![lint](https://github.com/MathOpenTools/RPari/actions/workflows/lint.yaml/badge.svg)](https://github.com/MathOpenTools/RPari/actions/workflows/lint.yaml)
 [![R](https://img.shields.io/badge/R-%3E%3D%204.1.0-blue)](https://cran.r-project.org/)
 [![License: GPL
-v2+](https://img.shields.io/badge/license-GPL--2.0--or--later-blue)](https://github.com/oeistools/RPari/blob/main/LICENSE)
+v2+](https://img.shields.io/badge/license-GPL--2.0--or--later-blue)](https://github.com/MathOpenTools/RPari/blob/main/LICENSE)
 
 **rpari** brings [PARI/GP](https://pari.math.u-bordeaux.fr/), the
 computer algebra system for number theory, to R. Factor 100-digit
@@ -17,7 +17,7 @@ the PARI interface of SageMath: results are **references to PARI
 values**, arithmetic on them happens in PARI, and nothing is converted
 (or rounded) until you ask.
 
-Documentation: **<https://oeistools.github.io/RPari/>**
+Documentation: **<https://mathopentools.github.io/RPari/>**
 
 ## Why rpari
 
@@ -25,7 +25,7 @@ Documentation: **<https://oeistools.github.io/RPari/>**
   `P$` away, and the common number theory ones have `pari_*` wrappers.
 - **Exact by default.** Integers of any size, fractions, polynomials and
   algebraic numbers stay in gp;
-  [`as_r()`](https://oeistools.github.io/RPari/reference/as_r.md)
+  [`as_r()`](https://mathopentools.github.io/RPari/reference/as_r.md)
   returns [`gmp::bigz`](https://rdrr.io/pkg/gmp/man/biginteger.html) and
   [`gmp::bigq`](https://rdrr.io/pkg/gmp/man/bigrational.html) when R’s
   doubles would lose digits.
@@ -51,14 +51,14 @@ Then install rpari from GitHub:
 ``` r
 
 # install.packages("pak")
-pak::pak("oeistools/RPari")
+pak::pak("MathOpenTools/RPari")
 ```
 
 If `gp` is not on the `PATH`, set `options(rpari.gp = "/path/to/gp")` or
 the environment variable `RPARI_GP`. Check with
-[`gp_available()`](https://oeistools.github.io/RPari/reference/gp_available.md)
+[`gp_available()`](https://mathopentools.github.io/RPari/reference/gp_available.md)
 and
-[`gp_version()`](https://oeistools.github.io/RPari/reference/gp_version.md).
+[`gp_version()`](https://mathopentools.github.io/RPari/reference/gp_version.md).
 
 ## A tour
 
@@ -87,7 +87,7 @@ pari_polcyclo(30)
 
 `P$name(...)` calls any GP function, like `pari.name(...)` in cypari2;
 `P$` completes the names in RStudio, and
-[`pari_help()`](https://oeistools.github.io/RPari/reference/pari_help.md)
+[`pari_help()`](https://mathopentools.github.io/RPari/reference/pari_help.md)
 explains them:
 
 ``` r
@@ -110,9 +110,9 @@ length(pari_functions())
 
 ### PARI objects
 
-[`gp()`](https://oeistools.github.io/RPari/reference/gp.md) evaluates GP
-code and keeps the result in gp. Arithmetic, comparisons, math functions
-and indexing work on it directly:
+[`gp()`](https://mathopentools.github.io/RPari/reference/gp.md)
+evaluates GP code and keeps the result in gp. Arithmetic, comparisons,
+math functions and indexing work on it directly:
 
 ``` r
 
@@ -131,8 +131,8 @@ v[10]
 
 ### Back to R
 
-[`as_r()`](https://oeistools.github.io/RPari/reference/as_r.md) picks
-the closest R type:
+[`as_r()`](https://mathopentools.github.io/RPari/reference/as_r.md)
+picks the closest R type:
 
 ``` r
 
@@ -176,14 +176,14 @@ gp_stop(s)
 ## Documentation
 
 - [Getting
-  started](https://oeistools.github.io/RPari/articles/rpari.html)
+  started](https://mathopentools.github.io/RPari/articles/rpari.html)
 - [Converting between PARI and
-  R](https://oeistools.github.io/RPari/articles/conversion.html)
+  R](https://mathopentools.github.io/RPari/articles/conversion.html)
 - [Sessions, errors and
-  performance](https://oeistools.github.io/RPari/articles/sessions.html)
+  performance](https://mathopentools.github.io/RPari/articles/sessions.html)
 - [rpari for cypari2
-  users](https://oeistools.github.io/RPari/articles/cypari2.html)
-- [Function reference](https://oeistools.github.io/RPari/reference/)
+  users](https://mathopentools.github.io/RPari/articles/cypari2.html)
+- [Function reference](https://mathopentools.github.io/RPari/reference/)
 
 ## How it works
 
@@ -204,8 +204,8 @@ like cypari2, is planned as an option.
   [SageMath](https://www.sagemath.org/): PARI from Python.
 - [gmp](https://cran.r-project.org/package=gmp): big integers and
   rationals in R, used by rpari for conversion.
-- [oeis.tools](https://github.com/oeistools/oeis-tools-R): the On-Line
-  Encyclopedia of Integer Sequences from R.
+- [oeis.tools](https://github.com/MathOpenTools/oeis-tools-R): the
+  On-Line Encyclopedia of Integer Sequences from R.
 
 ## Citation
 
@@ -220,14 +220,15 @@ PARI/GP itself should be cited as: The PARI Group, *PARI/GP version
 ## Contributing
 
 Bug reports, ideas and pull requests are welcome: see
-[CONTRIBUTING.md](https://oeistools.github.io/RPari/CONTRIBUTING.md).
+[CONTRIBUTING.md](https://mathopentools.github.io/RPari/CONTRIBUTING.md).
 Security problems are reported privately, as
-[SECURITY.md](https://oeistools.github.io/RPari/SECURITY.md) explains.
+[SECURITY.md](https://mathopentools.github.io/RPari/SECURITY.md)
+explains.
 
 ## License
 
 GPL (\>= 2), the license of PARI/GP and cypari2. See
-[LICENSE](https://oeistools.github.io/RPari/LICENSE).
+[LICENSE](https://mathopentools.github.io/RPari/LICENSE).
 
 # Package index
 
@@ -235,85 +236,85 @@ GPL (\>= 2), the license of PARI/GP and cypari2. See
 
 Run GP code and keep the results as PARI objects.
 
-- [`gp()`](https://oeistools.github.io/RPari/reference/gp.md) : Evaluate
-  a GP expression
-- [`pari()`](https://oeistools.github.io/RPari/reference/pari.md) :
+- [`gp()`](https://mathopentools.github.io/RPari/reference/gp.md) :
+  Evaluate a GP expression
+- [`pari()`](https://mathopentools.github.io/RPari/reference/pari.md) :
   Convert R values to PARI
-- [`pari_call()`](https://oeistools.github.io/RPari/reference/pari_call.md)
+- [`pari_call()`](https://mathopentools.github.io/RPari/reference/pari_call.md)
   : Call a PARI/GP function
-- [`P`](https://oeistools.github.io/RPari/reference/P.md) : Every GP
+- [`P`](https://mathopentools.github.io/RPari/reference/P.md) : Every GP
   function, by name
-- [`pari_functions()`](https://oeistools.github.io/RPari/reference/pari_functions.md)
-  [`pari_sections()`](https://oeistools.github.io/RPari/reference/pari_functions.md)
+- [`pari_functions()`](https://mathopentools.github.io/RPari/reference/pari_functions.md)
+  [`pari_sections()`](https://mathopentools.github.io/RPari/reference/pari_functions.md)
   : List the GP functions
-- [`pari_help()`](https://oeistools.github.io/RPari/reference/pari_help.md)
+- [`pari_help()`](https://mathopentools.github.io/RPari/reference/pari_help.md)
   : Help on a GP function
-- [`gp_run()`](https://oeistools.github.io/RPari/reference/gp_run.md) :
-  Run GP code
-- [`gp_string()`](https://oeistools.github.io/RPari/reference/gp_string.md)
+- [`gp_run()`](https://mathopentools.github.io/RPari/reference/gp_run.md)
+  : Run GP code
+- [`gp_string()`](https://mathopentools.github.io/RPari/reference/gp_string.md)
   : A GP string literal
 
 ## PARI objects
 
 Arithmetic, indexing and conversion to R.
 
-- [`pari-class`](https://oeistools.github.io/RPari/reference/pari-class.md)
-  [`Ops.pari`](https://oeistools.github.io/RPari/reference/pari-class.md)
-  [`Math.pari`](https://oeistools.github.io/RPari/reference/pari-class.md)
-  [`[.pari`](https://oeistools.github.io/RPari/reference/pari-class.md)
-  [`print.pari`](https://oeistools.github.io/RPari/reference/pari-class.md)
-  [`format.pari`](https://oeistools.github.io/RPari/reference/pari-class.md)
-  [`as.character.pari`](https://oeistools.github.io/RPari/reference/pari-class.md)
+- [`pari-class`](https://mathopentools.github.io/RPari/reference/pari-class.md)
+  [`Ops.pari`](https://mathopentools.github.io/RPari/reference/pari-class.md)
+  [`Math.pari`](https://mathopentools.github.io/RPari/reference/pari-class.md)
+  [`[.pari`](https://mathopentools.github.io/RPari/reference/pari-class.md)
+  [`print.pari`](https://mathopentools.github.io/RPari/reference/pari-class.md)
+  [`format.pari`](https://mathopentools.github.io/RPari/reference/pari-class.md)
+  [`as.character.pari`](https://mathopentools.github.io/RPari/reference/pari-class.md)
   : PARI objects
-- [`as_r()`](https://oeistools.github.io/RPari/reference/as_r.md) :
+- [`as_r()`](https://mathopentools.github.io/RPari/reference/as_r.md) :
   Convert a PARI object to R
-- [`pari_length()`](https://oeistools.github.io/RPari/reference/pari_length.md)
+- [`pari_length()`](https://mathopentools.github.io/RPari/reference/pari_length.md)
   : Number of components of a PARI object
 
 ## Number theory
 
-- [`pari_factor()`](https://oeistools.github.io/RPari/reference/pari_wrappers.md)
-  [`pari_isprime()`](https://oeistools.github.io/RPari/reference/pari_wrappers.md)
-  [`pari_ispseudoprime()`](https://oeistools.github.io/RPari/reference/pari_wrappers.md)
-  [`pari_issquarefree()`](https://oeistools.github.io/RPari/reference/pari_wrappers.md)
-  [`pari_nextprime()`](https://oeistools.github.io/RPari/reference/pari_wrappers.md)
-  [`pari_precprime()`](https://oeistools.github.io/RPari/reference/pari_wrappers.md)
-  [`pari_prime()`](https://oeistools.github.io/RPari/reference/pari_wrappers.md)
-  [`pari_primes()`](https://oeistools.github.io/RPari/reference/pari_wrappers.md)
-  [`pari_primepi()`](https://oeistools.github.io/RPari/reference/pari_wrappers.md)
-  [`pari_eulerphi()`](https://oeistools.github.io/RPari/reference/pari_wrappers.md)
-  [`pari_sigma()`](https://oeistools.github.io/RPari/reference/pari_wrappers.md)
-  [`pari_numdiv()`](https://oeistools.github.io/RPari/reference/pari_wrappers.md)
-  [`pari_moebius()`](https://oeistools.github.io/RPari/reference/pari_wrappers.md)
-  [`pari_omega()`](https://oeistools.github.io/RPari/reference/pari_wrappers.md)
-  [`pari_bigomega()`](https://oeistools.github.io/RPari/reference/pari_wrappers.md)
-  [`pari_divisors()`](https://oeistools.github.io/RPari/reference/pari_wrappers.md)
-  [`pari_core()`](https://oeistools.github.io/RPari/reference/pari_wrappers.md)
-  [`pari_gcd()`](https://oeistools.github.io/RPari/reference/pari_wrappers.md)
-  [`pari_lcm()`](https://oeistools.github.io/RPari/reference/pari_wrappers.md)
-  [`pari_binomial()`](https://oeistools.github.io/RPari/reference/pari_wrappers.md)
-  [`pari_fibonacci()`](https://oeistools.github.io/RPari/reference/pari_wrappers.md)
-  [`pari_bernfrac()`](https://oeistools.github.io/RPari/reference/pari_wrappers.md)
-  [`pari_polcyclo()`](https://oeistools.github.io/RPari/reference/pari_wrappers.md)
+- [`pari_factor()`](https://mathopentools.github.io/RPari/reference/pari_wrappers.md)
+  [`pari_isprime()`](https://mathopentools.github.io/RPari/reference/pari_wrappers.md)
+  [`pari_ispseudoprime()`](https://mathopentools.github.io/RPari/reference/pari_wrappers.md)
+  [`pari_issquarefree()`](https://mathopentools.github.io/RPari/reference/pari_wrappers.md)
+  [`pari_nextprime()`](https://mathopentools.github.io/RPari/reference/pari_wrappers.md)
+  [`pari_precprime()`](https://mathopentools.github.io/RPari/reference/pari_wrappers.md)
+  [`pari_prime()`](https://mathopentools.github.io/RPari/reference/pari_wrappers.md)
+  [`pari_primes()`](https://mathopentools.github.io/RPari/reference/pari_wrappers.md)
+  [`pari_primepi()`](https://mathopentools.github.io/RPari/reference/pari_wrappers.md)
+  [`pari_eulerphi()`](https://mathopentools.github.io/RPari/reference/pari_wrappers.md)
+  [`pari_sigma()`](https://mathopentools.github.io/RPari/reference/pari_wrappers.md)
+  [`pari_numdiv()`](https://mathopentools.github.io/RPari/reference/pari_wrappers.md)
+  [`pari_moebius()`](https://mathopentools.github.io/RPari/reference/pari_wrappers.md)
+  [`pari_omega()`](https://mathopentools.github.io/RPari/reference/pari_wrappers.md)
+  [`pari_bigomega()`](https://mathopentools.github.io/RPari/reference/pari_wrappers.md)
+  [`pari_divisors()`](https://mathopentools.github.io/RPari/reference/pari_wrappers.md)
+  [`pari_core()`](https://mathopentools.github.io/RPari/reference/pari_wrappers.md)
+  [`pari_gcd()`](https://mathopentools.github.io/RPari/reference/pari_wrappers.md)
+  [`pari_lcm()`](https://mathopentools.github.io/RPari/reference/pari_wrappers.md)
+  [`pari_binomial()`](https://mathopentools.github.io/RPari/reference/pari_wrappers.md)
+  [`pari_fibonacci()`](https://mathopentools.github.io/RPari/reference/pari_wrappers.md)
+  [`pari_bernfrac()`](https://mathopentools.github.io/RPari/reference/pari_wrappers.md)
+  [`pari_polcyclo()`](https://mathopentools.github.io/RPari/reference/pari_wrappers.md)
   : Number theory functions of PARI/GP
 
 ## Sessions
 
-- [`gp_session()`](https://oeistools.github.io/RPari/reference/gp_session.md)
+- [`gp_session()`](https://mathopentools.github.io/RPari/reference/gp_session.md)
   : Start a gp session
-- [`gp_default()`](https://oeistools.github.io/RPari/reference/gp_default.md)
+- [`gp_default()`](https://mathopentools.github.io/RPari/reference/gp_default.md)
   : The default gp session
-- [`gp_stop()`](https://oeistools.github.io/RPari/reference/gp_stop.md)
+- [`gp_stop()`](https://mathopentools.github.io/RPari/reference/gp_stop.md)
   : Stop a gp session
-- [`gp_available()`](https://oeistools.github.io/RPari/reference/gp_available.md)
+- [`gp_available()`](https://mathopentools.github.io/RPari/reference/gp_available.md)
   : Is PARI/GP available?
-- [`gp_version()`](https://oeistools.github.io/RPari/reference/gp_version.md)
+- [`gp_version()`](https://mathopentools.github.io/RPari/reference/gp_version.md)
   : PARI/GP version
 
 ## Package
 
-- [`rpari`](https://oeistools.github.io/RPari/reference/rpari-package.md)
-  [`rpari-package`](https://oeistools.github.io/RPari/reference/rpari-package.md)
+- [`rpari`](https://mathopentools.github.io/RPari/reference/rpari-package.md)
+  [`rpari-package`](https://mathopentools.github.io/RPari/reference/rpari-package.md)
   : rpari: an interface to PARI/GP for number theory
 
 # Articles
@@ -321,10 +322,10 @@ Arithmetic, indexing and conversion to R.
 ### Guides
 
 - [Number theory with
-  rpari](https://oeistools.github.io/RPari/articles/rpari.md):
+  rpari](https://mathopentools.github.io/RPari/articles/rpari.md):
 - [Converting between PARI and
-  R](https://oeistools.github.io/RPari/articles/conversion.md):
+  R](https://mathopentools.github.io/RPari/articles/conversion.md):
 - [Sessions, errors and
-  performance](https://oeistools.github.io/RPari/articles/sessions.md):
+  performance](https://mathopentools.github.io/RPari/articles/sessions.md):
 - [rpari for cypari2
-  users](https://oeistools.github.io/RPari/articles/cypari2.md):
+  users](https://mathopentools.github.io/RPari/articles/cypari2.md):

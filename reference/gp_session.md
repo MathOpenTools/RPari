@@ -3,9 +3,9 @@
 Starts the PARI/GP calculator `gp` as a background process that stays
 open, so that values computed in one call are still there in the next.
 Most users never call this: the first call to
-[`gp()`](https://oeistools.github.io/RPari/reference/gp.md) or any
+[`gp()`](https://mathopentools.github.io/RPari/reference/gp.md) or any
 `pari_*` function starts a default session (see
-[`gp_default()`](https://oeistools.github.io/RPari/reference/gp_default.md)).
+[`gp_default()`](https://mathopentools.github.io/RPari/reference/gp_default.md)).
 
 ## Usage
 
@@ -43,8 +43,8 @@ A `gp_session` object.
 
 ## See also
 
-[`gp_stop()`](https://oeistools.github.io/RPari/reference/gp_stop.md),
-[`gp_default()`](https://oeistools.github.io/RPari/reference/gp_default.md)
+[`gp_stop()`](https://mathopentools.github.io/RPari/reference/gp_stop.md),
+[`gp_default()`](https://mathopentools.github.io/RPari/reference/gp_default.md)
 
 ## Examples
 

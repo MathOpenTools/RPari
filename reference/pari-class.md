@@ -2,15 +2,15 @@
 
 A `pari` object is a reference to a value that lives in a gp session,
 like the `Gen` objects of the Python package cypari2. It is created by
-[`gp()`](https://oeistools.github.io/RPari/reference/gp.md),
-[`pari()`](https://oeistools.github.io/RPari/reference/pari.md),
-[`pari_call()`](https://oeistools.github.io/RPari/reference/pari_call.md)
+[`gp()`](https://mathopentools.github.io/RPari/reference/gp.md),
+[`pari()`](https://mathopentools.github.io/RPari/reference/pari.md),
+[`pari_call()`](https://mathopentools.github.io/RPari/reference/pari_call.md)
 and the [pari
-wrappers](https://oeistools.github.io/RPari/reference/pari_wrappers.md),
+wrappers](https://mathopentools.github.io/RPari/reference/pari_wrappers.md),
 and stays exact: integers of any size, fractions, polynomials, `Mod`
 values, series, number fields… Only
-[`as_r()`](https://oeistools.github.io/RPari/reference/as_r.md) and the
-`as.*` methods bring a copy back to R.
+[`as_r()`](https://mathopentools.github.io/RPari/reference/as_r.md) and
+the `as.*` methods bring a copy back to R.
 
 ## Methods
 
@@ -26,7 +26,7 @@ values, series, number fields… Only
   `+`, `-`, `*`, `/`, `^`, `%%` (GP `%`) and `%/%` (GP `\`) run in gp
   and return `pari` objects. The other operand can be a `pari` object or
   any value that
-  [`pari()`](https://oeistools.github.io/RPari/reference/pari.md)
+  [`pari()`](https://mathopentools.github.io/RPari/reference/pari.md)
   accepts.
 
 - Comparison and logic:
@@ -50,17 +50,17 @@ values, series, number fields… Only
   [`lgamma()`](https://rdrr.io/r/base/Special.html) and
   [`digamma()`](https://rdrr.io/r/base/Special.html) call the GP
   function of the same meaning. Other functions are reached with
-  [`pari_call()`](https://oeistools.github.io/RPari/reference/pari_call.md).
+  [`pari_call()`](https://mathopentools.github.io/RPari/reference/pari_call.md).
 
 - Indexing:
 
   `x[i]` and `x[i, j]` take one component with GP's 1-based positions;
-  [`pari_length()`](https://oeistools.github.io/RPari/reference/pari_length.md)
+  [`pari_length()`](https://mathopentools.github.io/RPari/reference/pari_length.md)
   is GP's `#x`.
 
 - Conversion:
 
-  [`as_r()`](https://oeistools.github.io/RPari/reference/as_r.md),
+  [`as_r()`](https://mathopentools.github.io/RPari/reference/as_r.md),
   [`as.integer()`](https://rdrr.io/r/base/integer.html),
   [`as.numeric()`](https://rdrr.io/r/base/numeric.html),
   [`as.logical()`](https://rdrr.io/r/base/logical.html),

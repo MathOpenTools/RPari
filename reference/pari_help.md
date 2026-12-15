@@ -18,7 +18,7 @@ pari_help(fun, session = gp_default())
 - session:
 
   A
-  [`gp_session()`](https://oeistools.github.io/RPari/reference/gp_session.md).
+  [`gp_session()`](https://mathopentools.github.io/RPari/reference/gp_session.md).
 
 ## Value
 

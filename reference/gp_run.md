@@ -2,8 +2,8 @@
 
 Runs one or more GP statements, for example a function definition, and
 returns what they print. Use
-[`gp()`](https://oeistools.github.io/RPari/reference/gp.md) to evaluate
-an expression and keep its value.
+[`gp()`](https://mathopentools.github.io/RPari/reference/gp.md) to
+evaluate an expression and keep its value.
 
 ## Usage
 

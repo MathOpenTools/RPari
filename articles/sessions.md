@@ -9,9 +9,9 @@ library(rpari)
 
 The first call that needs gp starts a session and keeps it for the rest
 of the R session;
-[`gp_default()`](https://oeistools.github.io/RPari/reference/gp_default.md)
+[`gp_default()`](https://mathopentools.github.io/RPari/reference/gp_default.md)
 returns it and
-[`gp_stop()`](https://oeistools.github.io/RPari/reference/gp_stop.md)
+[`gp_stop()`](https://mathopentools.github.io/RPari/reference/gp_stop.md)
 ends it (the next call starts a new one).
 
 ``` r
@@ -22,7 +22,7 @@ gp_default()
 
 ## Independent sessions
 
-[`gp_session()`](https://oeistools.github.io/RPari/reference/gp_session.md)
+[`gp_session()`](https://mathopentools.github.io/RPari/reference/gp_session.md)
 starts another gp process with its own variables, stack size and
 timeout. Pass it as `session` to any function:
 
@@ -74,7 +74,7 @@ Each `pari` object is a gp variable. When R’s garbage collector drops an
 object, its variable is set to `0` at the next call, so the memory goes
 back to gp. Large intermediate results that are only needed in gp are
 best kept in gp variables with
-[`gp_run()`](https://oeistools.github.io/RPari/reference/gp_run.md).
+[`gp_run()`](https://mathopentools.github.io/RPari/reference/gp_run.md).
 
 `parisize` is gp’s initial stack; gp doubles it as needed up to
 `parisizemax` (1 GB by default).
@@ -88,10 +88,10 @@ millisecond:
 ``` r
 
 system.time(for (i in 1:200) gp("1 + 1", s))[["elapsed"]] / 200
-#> [1] 0.000455
+#> [1] 0.00025
 system.time(gp("factor(2^256 + 1)", s))
 #>    user  system elapsed 
-#>   0.000   0.000   0.772
+#>   0.001   0.000   0.514
 ```
 
 So prefer one call that does a lot over many small ones: build vectors
