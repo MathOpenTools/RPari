@@ -144,10 +144,10 @@ runs at the full speed of PARI’s C library; each call adds a round trip
 of about a millisecond:</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/system.time.html" class="external-link">system.time</a></span><span class="op">(</span><span class="kw">for</span> <span class="op">(</span><span class="va">i</span> <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span><span class="fl">200</span><span class="op">)</span> <span class="fu"><a href="../reference/gp.html">gp</a></span><span class="op">(</span><span class="st">"1 + 1"</span>, <span class="va">s</span><span class="op">)</span><span class="op">)</span><span class="op">[[</span><span class="st">"elapsed"</span><span class="op">]</span><span class="op">]</span> <span class="op">/</span> <span class="fl">200</span></span>
-<span><span class="co">#&gt; [1] 0.000345</span></span>
+<span><span class="co">#&gt; [1] 0.00034</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/system.time.html" class="external-link">system.time</a></span><span class="op">(</span><span class="fu"><a href="../reference/gp.html">gp</a></span><span class="op">(</span><span class="st">"factor(2^256 + 1)"</span>, <span class="va">s</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    user  system elapsed </span></span>
-<span><span class="co">#&gt;   0.001   0.000   0.694</span></span></code></pre></div>
+<span><span class="co">#&gt;   0.001   0.000   0.681</span></span></code></pre></div>
 <p>So prefer one call that does a lot over many small ones: build
 vectors with GP’s <code><a href="https://rdrr.io/r/base/vector.html" class="external-link">vector()</a></code>, <code>select()</code> and
 <code><a href="https://rdrr.io/r/base/apply.html" class="external-link">apply()</a></code> and convert once.</p>
