@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
+# Organization: MathOpenTools
 # Copyright (c) 2026 Enrique Pérez Herrero
 # PARI objects. A `pari` value is a reference to a gp variable
 # (rpari_<n>) of one session, like a Gen of cypari2: operations run in

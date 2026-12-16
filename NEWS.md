@@ -1,3 +1,10 @@
+# rpari (development version)
+
+* REUSE 3.3: SPDX headers (GPL-2.0-or-later; MathOpenTools as
+  organization, Enrique Pérez Herrero as copyright holder), `REUSE.toml`
+  for the rest and the licence text in `LICENSES/`, left out of the
+  package; `make lint` and CI run `reuse lint`. Nothing changes for users.
+
 # rpari 0.1.0
 
 * A persistent `gp` session (`gp_session()`, `gp_default()`, `gp_stop()`)

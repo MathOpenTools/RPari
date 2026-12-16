@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Organization: MathOpenTools
+# Copyright (c) 2026 Enrique Pérez Herrero
+# REUSE 3.3: licence of the files that cannot carry a header (documents,
+# data, images, R metadata) and of the ones roxygen2 generates (man/,
+# NAMESPACE).
+version = 1
+
+[[annotations]]
+path = [
+    "**.md",
+    "**.Rmd",
+    "**.bib",
+    "**.csv",
+    "**.png",
+    "man/**",
+    "pkgdown/favicon/**",
+    "NAMESPACE",
+    "DESCRIPTION",
+    ".lintr",
+    ".Rbuildignore",
+    "CITATION.cff",
+    "inst/COPYRIGHTS",
+]
+precedence = "aggregate"
+SPDX-FileCopyrightText = [
+    "2026 Enrique Pérez Herrero",
+    "2026 MathOpenTools",
+]
+SPDX-License-Identifier = "GPL-2.0-or-later"

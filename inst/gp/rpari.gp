@@ -1,4 +1,5 @@
 \\ SPDX-License-Identifier: GPL-2.0-or-later
+\\ Organization: MathOpenTools
 \\ Copyright (c) 2026 Enrique Pérez Herrero
 \\ Helpers loaded into every gp session started by rpari.
 \\ rpari_ser(x) writes x as one line of JSON that R reads back: numbers

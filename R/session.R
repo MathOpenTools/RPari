@@ -1,4 +1,5 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
+# Organization: MathOpenTools
 # Copyright (c) 2026 Enrique Pérez Herrero
 # A persistent gp process driven through pipes. gp writes its errors to
 # the same stream as its output (stderr is merged), so the order is kept:

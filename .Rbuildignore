@@ -26,3 +26,5 @@
 ^CONTRIBUTING\.md$
 ^SECURITY\.md$
 ^pdf$
+^LICENSES$
+^REUSE\.toml$
