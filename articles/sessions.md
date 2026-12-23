@@ -52,6 +52,17 @@ gp("1 + 1", s)
 #> 2
 ```
 
+The other two classes tell when the problem is not in the computation:
+
+| Class | Raised when |
+|----|----|
+| `rpari_error` | GP reports an error |
+| `rpari_timeout` | the command runs past the `timeout`, which is in the field `timeout` |
+| `rpari_session_error` | the session has stopped, or `gp` ends |
+
+All of them are ordinary R errors, so `error =` catches them too. A
+timeout that also ends `gp` has the last two classes.
+
 ## Timeouts
 
 A command that runs longer than the session’s `timeout` (60 seconds by
@@ -61,7 +72,7 @@ gp. The session survives and keeps its variables:
 ``` r
 
 s2 <- gp_session(timeout = 1)
-tryCatch(gp_run("while(1, )", s2), error = conditionMessage)
+tryCatch(gp_run("while(1, )", s2), rpari_timeout = conditionMessage)
 #> [1] "PARI/GP: no answer after 1 s; the command was interrupted"
 gp("2 + 2", s2)
 #> 4
@@ -88,10 +99,10 @@ millisecond:
 ``` r
 
 system.time(for (i in 1:200) gp("1 + 1", s))[["elapsed"]] / 200
-#> [1] 4e-04
+#> [1] 0.00032
 system.time(gp("factor(2^256 + 1)", s))
 #>    user  system elapsed 
-#>   0.001   0.000   0.776
+#>   0.001   0.000   0.680
 ```
 
 So prefer one call that does a lot over many small ones: build vectors

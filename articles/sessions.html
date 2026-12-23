@@ -109,6 +109,37 @@ message is the last line gp printed, and the whole output is in
 <span><span class="co">#&gt; [1] "PARI/GP error: _/_: impossible inverse in gdiv: 0."</span></span>
 <span><span class="fu"><a href="../reference/gp.html">gp</a></span><span class="op">(</span><span class="st">"1 + 1"</span>, <span class="va">s</span><span class="op">)</span></span>
 <span><span class="co">#&gt; 2</span></span></code></pre></div>
+<p>The other two classes tell when the problem is not in the
+computation:</p>
+<table class="table">
+<colgroup>
+<col width="50%">
+<col width="50%">
+</colgroup>
+<thead><tr class="header">
+<th>Class</th>
+<th>Raised when</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td><code>rpari_error</code></td>
+<td>GP reports an error</td>
+</tr>
+<tr class="even">
+<td><code>rpari_timeout</code></td>
+<td>the command runs past the <code>timeout</code>, which is in the
+field <code>timeout</code>
+</td>
+</tr>
+<tr class="odd">
+<td><code>rpari_session_error</code></td>
+<td>the session has stopped, or <code>gp</code> ends</td>
+</tr>
+</tbody>
+</table>
+<p>All of them are ordinary R errors, so <code>error =</code> catches
+them too. A timeout that also ends <code>gp</code> has the last two
+classes.</p>
 </div>
 <div class="section level2">
 <h2 id="timeouts">Timeouts<a class="anchor" aria-label="anchor" href="#timeouts"></a>
@@ -119,7 +150,7 @@ same as pressing Ctrl-C in gp. The session survives and keeps its
 variables:</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">s2</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/gp_session.html">gp_session</a></span><span class="op">(</span>timeout <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
-<span><span class="kw"><a href="https://rdrr.io/r/base/conditions.html" class="external-link">tryCatch</a></span><span class="op">(</span><span class="fu"><a href="../reference/gp_run.html">gp_run</a></span><span class="op">(</span><span class="st">"while(1, )"</span>, <span class="va">s2</span><span class="op">)</span>, error <span class="op">=</span> <span class="va">conditionMessage</span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/conditions.html" class="external-link">tryCatch</a></span><span class="op">(</span><span class="fu"><a href="../reference/gp_run.html">gp_run</a></span><span class="op">(</span><span class="st">"while(1, )"</span>, <span class="va">s2</span><span class="op">)</span>, rpari_timeout <span class="op">=</span> <span class="va">conditionMessage</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] "PARI/GP: no answer after 1 s; the command was interrupted"</span></span>
 <span><span class="fu"><a href="../reference/gp.html">gp</a></span><span class="op">(</span><span class="st">"2 + 2"</span>, <span class="va">s2</span><span class="op">)</span></span>
 <span><span class="co">#&gt; 4</span></span>
@@ -144,10 +175,10 @@ runs at the full speed of PARI’s C library; each call adds a round trip
 of about a millisecond:</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/system.time.html" class="external-link">system.time</a></span><span class="op">(</span><span class="kw">for</span> <span class="op">(</span><span class="va">i</span> <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span><span class="fl">200</span><span class="op">)</span> <span class="fu"><a href="../reference/gp.html">gp</a></span><span class="op">(</span><span class="st">"1 + 1"</span>, <span class="va">s</span><span class="op">)</span><span class="op">)</span><span class="op">[[</span><span class="st">"elapsed"</span><span class="op">]</span><span class="op">]</span> <span class="op">/</span> <span class="fl">200</span></span>
-<span><span class="co">#&gt; [1] 4e-04</span></span>
+<span><span class="co">#&gt; [1] 0.00032</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/system.time.html" class="external-link">system.time</a></span><span class="op">(</span><span class="fu"><a href="../reference/gp.html">gp</a></span><span class="op">(</span><span class="st">"factor(2^256 + 1)"</span>, <span class="va">s</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    user  system elapsed </span></span>
-<span><span class="co">#&gt;   0.001   0.000   0.776</span></span></code></pre></div>
+<span><span class="co">#&gt;   0.001   0.000   0.680</span></span></code></pre></div>
 <p>So prefer one call that does a lot over many small ones: build
 vectors with GP’s <code><a href="https://rdrr.io/r/base/vector.html" class="external-link">vector()</a></code>, <code>select()</code> and
 <code><a href="https://rdrr.io/r/base/apply.html" class="external-link">apply()</a></code> and convert once.</p>

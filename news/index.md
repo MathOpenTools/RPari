@@ -2,6 +2,12 @@
 
 ## rpari (development version)
 
+- Errors that do not come from GP have their own classes:
+  `rpari_timeout` for a command past the timeout and
+  `rpari_session_error` for a session that has stopped. `rpari_error` is
+  still an error of GP.
+- A `gp` that ends by itself, such as after `quit`, raises its error at
+  once, not when the timeout is over.
 - [`as_r()`](https://mathopentools.github.io/RPari/reference/as_r.md)
   returns the vectors and matrices of fractions as one `bigq`, not as a
   list; integers among them become fractions. Without gmp they are text.

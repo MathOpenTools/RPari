@@ -76,9 +76,9 @@ function starts a default session (see <code><a href="gp_default.html">gp_defaul
 
 <dt id="arg-timeout">timeout<a class="anchor" aria-label="anchor" href="#arg-timeout"></a></dt>
 <dd><p>Seconds to wait for each command; a longer computation
-is interrupted and raises an error. The session stays usable, except
-where the interrupt ends <code>gp</code> (Windows sends CTRL+BREAK): then it
-stops, and <code><a href="gp_default.html">gp_default()</a></code> starts a new one.</p></dd>
+is interrupted and raises an error of class <code>rpari_timeout</code>. The
+session stays usable, except where the interrupt ends <code>gp</code> (Windows
+sends CTRL+BREAK): then it stops, and <code><a href="gp_default.html">gp_default()</a></code> starts a new one.</p></dd>
 
 
 <dt id="arg-path">path<a class="anchor" aria-label="anchor" href="#arg-path"></a></dt>
