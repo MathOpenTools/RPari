@@ -10,7 +10,7 @@ test_that("a session starts, reports its version and stops", {
   expect_true(gp_version(s) >= "2.15")
   expect_output(print(s), "gp")
   gp_stop(s)
-  expect_error(gp("1 + 1", s), "stopped")
+  expect_error(gp("1 + 1", s), "stopped", class = "rpari_session_error")
 })
 
 test_that("gp_run returns what gp prints", {
@@ -29,13 +29,19 @@ test_that("errors raise rpari_error and the session goes on", {
   expect_error(gp_run("undefined_fun_xyz(1)", s), class = "rpari_error")
   err <- tryCatch(gp("1/0", s), rpari_error = identity)
   expect_match(conditionMessage(err), "PARI/GP error")
+  expect_match(err$gp_output, "impossible inverse", all = FALSE)
   expect_equal(as_r(gp("2 + 2", s)), 4)
 })
 
 test_that("a command past the timeout is interrupted", {
   s <- gp_session(timeout = 1)
   on.exit(gp_stop(s))
-  expect_error(gp_run("while(1, )", s), "interrupted")
+  err <- tryCatch(gp_run("while(1, )", s), rpari_timeout = identity)
+  expect_match(conditionMessage(err), "interrupted")
+  expect_equal(err$timeout, 1)
+  # not an error of GP; a session error only if gp ended
+  expect_false(inherits(err, "rpari_error"))
+  expect_equal(inherits(err, "rpari_session_error"), !gp_alive(s))
   if (.Platform$OS.type == "windows" && !gp_alive(s)) {
     skip("the interrupt (CTRL+BREAK) ends gp on Windows")
   }
@@ -46,7 +52,24 @@ test_that("objects of a stopped session cannot be used", {
   s <- gp_session()
   x <- gp("5", s)
   gp_stop(s)
-  expect_error(format(x), "stopped")
+  expect_error(format(x), "stopped", class = "rpari_session_error")
+})
+
+test_that("a gp that ends by itself raises rpari_session_error", {
+  s <- gp_session()
+  on.exit(gp_stop(s))
+  expect_error(gp_run("quit", s), "ended", class = "rpari_session_error")
+  expect_error(gp("1 + 1", s), class = "rpari_session_error")
+})
+
+test_that("a timeout that ends gp is a session error too", {
+  s <- gp_session(timeout = 1)
+  on.exit(gp_stop(s))
+  local_mocked_bindings(read_until = function(...) NULL)
+  err <- tryCatch(gp_run("1", s), rpari_session_error = identity)
+  expect_s3_class(err, "rpari_timeout")
+  expect_match(conditionMessage(err), "session stopped")
+  expect_false(gp_alive(s))
 })
 
 test_that("objects from different sessions cannot be mixed", {

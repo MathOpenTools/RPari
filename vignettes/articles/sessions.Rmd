@@ -50,6 +50,17 @@ conditionMessage(err)
 gp("1 + 1", s)
 ```
 
+The other two classes tell when the problem is not in the computation:
+
+| Class | Raised when |
+| --- | --- |
+| `rpari_error` | GP reports an error |
+| `rpari_timeout` | the command runs past the `timeout`, which is in the field `timeout` |
+| `rpari_session_error` | the session has stopped, or `gp` ends |
+
+All of them are ordinary R errors, so `error =` catches them too. A timeout
+that also ends `gp` has the last two classes.
+
 ## Timeouts
 
 A command that runs longer than the session's `timeout` (60 seconds by
@@ -58,7 +69,7 @@ The session survives and keeps its variables:
 
 ```{r}
 s2 <- gp_session(timeout = 1)
-tryCatch(gp_run("while(1, )", s2), error = conditionMessage)
+tryCatch(gp_run("while(1, )", s2), rpari_timeout = conditionMessage)
 gp("2 + 2", s2)
 gp_stop(s2)
 ```

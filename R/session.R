@@ -41,9 +41,9 @@ gp_available <- function() nzchar(gp_path())
 #' @param parisize Initial size of the PARI stack, in bytes.
 #' @param parisizemax Size the stack may grow to, in bytes.
 #' @param timeout Seconds to wait for each command; a longer computation
-#'   is interrupted and raises an error. The session stays usable, except
-#'   where the interrupt ends `gp` (Windows sends CTRL+BREAK): then it
-#'   stops, and [gp_default()] starts a new one.
+#'   is interrupted and raises an error of class `rpari_timeout`. The
+#'   session stays usable, except where the interrupt ends `gp` (Windows
+#'   sends CTRL+BREAK): then it stops, and [gp_default()] starts a new one.
 #' @param path Path to the `gp` program.
 #' @return A `gp_session` object.
 #' @seealso [gp_stop()], [gp_default()]
@@ -152,7 +152,7 @@ print.gp_session <- function(x, ...) {
 #' @noRd
 gp_lines <- function(session, code) {
   if (!gp_alive(session)) {
-    stop("the gp session has stopped", call. = FALSE)
+    stop_session("the gp session has stopped")
   }
   session$counter <- session$counter + 1L
   marker <- sprintf("<<rpari:%d>>", session$counter)
@@ -176,23 +176,29 @@ gp_lines <- function(session, code) {
       error = function(e) FALSE
     )
     if (!alive) gp_stop(session)
-    stop(sprintf(
-      "PARI/GP: no answer after %s s; the command was interrupted%s",
-      session$timeout, if (alive) "" else " and the gp session stopped"
-    ), call. = FALSE)
+    stop(errorCondition(
+      sprintf(
+        "PARI/GP: no answer after %s s; the command was interrupted%s",
+        session$timeout, if (alive) "" else " and the gp session stopped"
+      ),
+      class = c("rpari_timeout", if (!alive) "rpari_session_error"),
+      timeout = session$timeout
+    ))
   }
   is_err <- grepl("^\\s*\\*\\*\\*", out)
   if (any(is_err)) {
     text <- sub("^\\s*\\*\\*\\*\\s*", "", out[is_err])
-    stop(structure(
-      class = c("rpari_error", "error", "condition"),
-      list(
-        message = paste("PARI/GP error:", text[length(text)]),
-        call = NULL, gp_output = text
-      )
+    stop(errorCondition(
+      paste("PARI/GP error:", text[length(text)]),
+      class = "rpari_error", gp_output = text
     ))
   }
   out
+}
+
+# The session is of no use any more.
+stop_session <- function(...) {
+  stop(errorCondition(paste0(...), class = "rpari_session_error"))
 }
 
 read_until <- function(session, marker, timeout) {
@@ -212,10 +218,9 @@ read_until <- function(session, marker, timeout) {
       return(c(out, new[seq_len(hit - 1L)]))
     }
     out <- c(out, new)
-    if (state[["output"]] == "closed") {
-      stop("the gp process has ended: ", paste(out, collapse = "\n"),
-        call. = FALSE
-      )
+    # processx says "ready", not "closed", once gp has ended
+    if (state[["output"]] == "closed" || !proc$is_incomplete_output()) {
+      stop_session("the gp process has ended: ", paste(out, collapse = "\n"))
     }
   }
 }

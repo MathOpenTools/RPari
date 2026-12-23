@@ -68,9 +68,7 @@ pari_name <- function(x, session = NULL) {
   ref <- x$ref
   stale <- !identical(ref$session$generation, ref$generation)
   if (!gp_alive(ref$session) || stale) {
-    stop("this PARI object belongs to a gp session that has stopped",
-      call. = FALSE
-    )
+    stop_session("this PARI object belongs to a gp session that has stopped")
   }
   if (!is.null(session) && !identical(session, ref$session)) {
     stop("PARI objects from different gp sessions cannot be mixed",
