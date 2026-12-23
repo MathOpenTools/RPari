@@ -19,6 +19,7 @@
 #' | other types (polynomials, `Mod`, series…) | character, as gp prints them |
 #'
 #' Integers among fractions count as fractions, in a [gmp::bigq] vector.
+#' A number too large for a double becomes `Inf` or `-Inf`, with a warning.
 #'
 #' @param x A `pari` object.
 #' @param bigint How to return integers: `"auto"` (as above), `"bigz"`
@@ -60,10 +61,21 @@ codes_text <- function(codes) {
   s
 }
 
+# PARI numbers are finite: an infinite double is one that did not fit.
+warn_overflow <- function(x) {
+  if (any(is.infinite(x))) {
+    warning("a PARI number too large for an R double (about 1.8e308) ",
+      "is returned as Inf or -Inf; keep it in PARI or use as.character()",
+      call. = FALSE
+    )
+  }
+  x
+}
+
 from_int <- function(v, bigint) {
   switch(bigint,
     character = v,
-    double = as.numeric(v),
+    double = warn_overflow(as.numeric(v)),
     bigz = if (has_gmp()) gmp::as.bigz(v) else v,
     auto = {
       n <- as.numeric(v)
@@ -87,13 +99,13 @@ from_frac <- function(v, bigint) {
   }
   if (has_gmp()) {
     q <- gmp::as.bigq(v)
-    return(if (bigint == "double") as.numeric(q) else q)
+    return(if (bigint == "double") warn_overflow(as.numeric(q)) else q)
   }
   parts <- strsplit(v, "/", fixed = TRUE)
-  vapply(parts, function(p) {
+  warn_overflow(vapply(parts, function(p) {
     n <- as.numeric(p)
     if (length(n) == 2L) n[1L] / n[2L] else n
-  }, 0)
+  }, 0))
 }
 
 from_node <- function(node, bigint) {
@@ -121,7 +133,9 @@ from_node <- function(node, bigint) {
   )
 }
 
-as_real <- function(v) as.numeric(gsub(" ", "", v, fixed = TRUE))
+as_real <- function(v) {
+  warn_overflow(as.numeric(gsub(" ", "", v, fixed = TRUE)))
+}
 
 split_list <- function(s) strsplit(s, ",", fixed = TRUE)[[1L]]
 
@@ -150,7 +164,7 @@ ints_vector <- function(v, bigint) {
   n <- abs(as.numeric(v))
   switch(bigint,
     character = v,
-    double = as.numeric(v),
+    double = warn_overflow(as.numeric(v)),
     bigz = if (has_gmp()) gmp::as.bigz(v) else v,
     auto = if (all(n <= .Machine$integer.max)) {
       as.integer(v)

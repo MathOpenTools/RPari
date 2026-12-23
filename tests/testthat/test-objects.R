@@ -107,6 +107,23 @@ test_that("fractions follow the bigint rule", {
   expect_equal(as_r(x, bigint = "double"), c(0.5, 3))
 })
 
+test_that("a number too large for a double gives a warning", {
+  overflow <- function(expr, value, ...) {
+    expect_warning(x <- as_r(gp(expr), ...), "too large for an R double")
+    expect_equal(x, value)
+  }
+  overflow("1e400", Inf)
+  overflow("-1e400", -Inf)
+  overflow("[1.5, 1e400]", c(1.5, Inf))
+  overflow("10^400", Inf, bigint = "double")
+  overflow("[1, -10^400]", c(1, -Inf), bigint = "double")
+  overflow("10^400 / 3", Inf, bigint = "double")
+  expect_no_warning(as_r(gp("1.7e308")))
+  expect_no_warning(as_r(gp("10^400")))
+  expect_no_warning(as_r(gp("[1, 10^400]")))
+  expect_true(as_r(gp("10^400 + 1")) > 0 && gp("1e400") > gp("1e399"))
+})
+
 test_that("a fraction of huge terms has its double value", {
   skip_if_not_installed("gmp")
   expect_equal(as.numeric(gp("10^400 / (10^400 + 1)")), 1)

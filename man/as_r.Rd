@@ -35,6 +35,7 @@ An R value.
 }
 \details{
 Integers among fractions count as fractions, in a \link[gmp:bigq]{gmp::bigq} vector.
+A number too large for a double becomes \code{Inf} or \code{-Inf}, with a warning.
 }
 \examples{
 if (gp_available()) {

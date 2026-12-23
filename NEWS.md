@@ -1,5 +1,7 @@
 # rpari (development version)
 
+* Converting a number too large for an R double, such as `1e400`, still gives
+  `Inf`, but now with a warning.
 * Errors that do not come from GP have their own classes: `rpari_timeout`
   for a command past the timeout and `rpari_session_error` for a session
   that has stopped. `rpari_error` is still an error of GP.
