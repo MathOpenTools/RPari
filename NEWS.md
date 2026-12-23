@@ -1,5 +1,11 @@
 # rpari (development version)
 
+* `as_r()` returns the vectors and matrices of fractions as one `bigq`, not
+  as a list; integers among them become fractions. Without gmp they are
+  text.
+* The `double` value of a fraction with huge terms is right, not `NaN`.
+* `bigz` and `bigq` matrices, and any matrix with one row, are sent to PARI
+  as matrices, not as vectors.
 * `pari_call()` and `P$name()` keep the place of the arguments after a
   `NULL`: `pari_call("vecsort", x, NULL, 4)` is now `vecsort(x, , 4)`. The
   `NULL` was dropped and the next argument took its place.

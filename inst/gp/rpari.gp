@@ -14,14 +14,16 @@ rpari_join(v) = strjoin(apply(y -> Str(y), v), ",");
 
 rpari_codes(s) = rpari_join(Vec(Vecsmall(Str(s))));
 
-\\ The entries of a vector or matrix: integers or reals all in one
-\\ string ("ints", "reals"), which R splits in one step; anything else
-\\ one JSON value each ("v").
+\\ The entries of a vector or matrix: integers, reals or fractions (with
+\\ or without integers) all in one string ("ints", "reals", "fracs"),
+\\ which R splits in one step; anything else one JSON value each ("v").
 rpari_flat(e) = {
   if (#e && #select(y -> type(y) != "t_INT", e) == 0,
     return(Str(",\"ints\":\"", rpari_join(e), "\"")));
   if (#e && #select(y -> type(y) != "t_REAL", e) == 0,
     return(Str(",\"reals\":\"", rpari_join(e), "\"")));
+  if (#e && #select(y -> type(y) != "t_INT" && type(y) != "t_FRAC", e) == 0,
+    return(Str(",\"fracs\":\"", rpari_join(e), "\"")));
   Str(",\"v\":[", rpari_join(apply(rpari_ser, e)), "]");
 }
 

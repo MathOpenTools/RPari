@@ -33,6 +33,9 @@ An R value.
    other types (polynomials, \code{Mod}, series…) \tab character, as gp prints them \cr
 }
 }
+\details{
+Integers among fractions count as fractions, in a \link[gmp:bigq]{gmp::bigq} vector.
+}
 \examples{
 if (gp_available()) {
   as_r(gp("[1, 2/3, 2^100, 1.5 + I]"))

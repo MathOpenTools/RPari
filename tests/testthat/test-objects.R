@@ -82,6 +82,53 @@ test_that("indexing and length follow GP", {
   expect_equal(as.character(gp("x + 1")), "x + 1")
 })
 
+test_that("fractions come back as one bigq vector or matrix", {
+  skip_if_not_installed("gmp")
+  expect_equal(as_r(gp("[1/2, -1/3]")), gmp::as.bigq(c("1/2", "-1/3")))
+  expect_equal(as_r(gp("[1/2, 3, 2^70]~")), gmp::as.bigq(c(
+    "1/2", "3", "1180591620717411303424"
+  )))
+  m <- as_r(gp("[1/2, 1; 3, 2/3]"))
+  expect_s3_class(m, "bigq")
+  expect_equal(dim(m), c(2L, 2L))
+  expect_equal(as.character(pari(m)), "[1/2, 1; 3, 2/3]")
+  # with a real or a polynomial among them, they stay in a list
+  expect_type(as_r(gp("[1/2, 2.5]")), "list")
+  expect_type(as_r(gp("[1/2, x]")), "list")
+})
+
+test_that("fractions follow the bigint rule", {
+  x <- gp("[1/2, 3]")
+  expect_equal(as_r(x, bigint = "character"), c("1/2", "3"))
+  expect_equal(as_r(x, bigint = "double"), c(0.5, 3))
+  expect_equal(as.numeric(gp("[1/2, 1; 3, 1/4]")), c(0.5, 3, 1, 0.25))
+  local_mocked_bindings(has_gmp = function() FALSE)
+  expect_equal(as_r(x), c("1/2", "3"))
+  expect_equal(as_r(x, bigint = "double"), c(0.5, 3))
+})
+
+test_that("a fraction of huge terms has its double value", {
+  skip_if_not_installed("gmp")
+  expect_equal(as.numeric(gp("10^400 / (10^400 + 1)")), 1)
+  expect_equal(as.numeric(gp("[1/10^400, 1/2]")), c(0, 0.5))
+})
+
+test_that("gmp matrices keep their dimensions in PARI", {
+  skip_if_not_installed("gmp")
+  z <- gmp::matrix.bigz(gmp::as.bigz(2)^(70:73), 2, 2)
+  expect_equal(as_r(pari(z)), z)
+  q <- gmp::matrix.bigq(gmp::as.bigq(1:3, 7), 1, 3)
+  expect_equal(as_r(pari(q)), q)
+})
+
+test_that("a matrix with one row is a matrix in PARI", {
+  for (m in list(matrix(1:3, 1), matrix(5L, 1, 1), matrix(c(0.5, 2), 1))) {
+    expect_equal(as_r(pari_call("type", m)), "t_MAT")
+    expect_equal(as_r(pari(m)), m)
+  }
+  expect_equal(as_r(pari(matrix(1:3, 3))), matrix(1:3, 3))
+})
+
 test_that("a NULL argument leaves its place empty", {
   code <- function(...) call_code("f", ..., session = NULL)
   expect_equal(code(), "f()")

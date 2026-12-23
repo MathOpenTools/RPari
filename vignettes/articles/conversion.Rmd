@@ -68,7 +68,7 @@ pari(gmp::as.bigz("18446744073709551617"))
 | `t_FRAC` | `gmp::bigq` |
 | `t_REAL` | double |
 | `t_COMPLEX` | complex |
-| `t_VEC`, `t_COL` | atomic vector when all entries are numbers of one type, else a list |
+| `t_VEC`, `t_COL` | vector when all entries are numbers of one type (with fractions, integers become fractions too), else a list |
 | `t_MAT` | matrix |
 | `t_STR` | character |
 | anything else (`t_POL`, `t_INTMOD`, `t_SER`…) | character, as gp prints it |

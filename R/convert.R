@@ -18,6 +18,8 @@
 #' | `t_STR` | character |
 #' | other types (polynomials, `Mod`, series…) | character, as gp prints them |
 #'
+#' Integers among fractions count as fractions, in a [gmp::bigq] vector.
+#'
 #' @param x A `pari` object.
 #' @param bigint How to return integers: `"auto"` (as above), `"bigz"`
 #'   (always [gmp::bigz]), `"double"` or `"character"`.
@@ -78,16 +80,26 @@ from_int <- function(v, bigint) {
   )
 }
 
+# Fractions, "a/b", and integers among them.
+from_frac <- function(v, bigint) {
+  if (bigint == "character" || (bigint != "double" && !has_gmp())) {
+    return(v)
+  }
+  if (has_gmp()) {
+    q <- gmp::as.bigq(v)
+    return(if (bigint == "double") as.numeric(q) else q)
+  }
+  parts <- strsplit(v, "/", fixed = TRUE)
+  vapply(parts, function(p) {
+    n <- as.numeric(p)
+    if (length(n) == 2L) n[1L] / n[2L] else n
+  }, 0)
+}
+
 from_node <- function(node, bigint) {
   switch(node$t,
     t_INT = from_int(node$v, bigint),
-    t_FRAC = if (bigint == "double") {
-      eval(str2lang(node$v))
-    } else if (has_gmp() && bigint != "character") {
-      gmp::as.bigq(node$v)
-    } else {
-      node$v
-    },
+    t_FRAC = from_frac(node$v, bigint),
     t_REAL = as_real(node$v),
     t_COMPLEX = complex(
       real = as.numeric(from_node(node$re, "double")),
@@ -99,6 +111,8 @@ from_node <- function(node, bigint) {
       e <- entries(node, bigint)
       if (inherits(e, "bigz")) {
         gmp::matrix.bigz(e, nrow = node$nrow, ncol = node$ncol)
+      } else if (inherits(e, "bigq")) {
+        gmp::matrix.bigq(e, nrow = node$nrow, ncol = node$ncol)
       } else {
         matrix(e, nrow = node$nrow, ncol = node$ncol)
       }
@@ -122,6 +136,9 @@ entries <- function(node, bigint) {
   }
   if (!is.null(node$reals)) {
     return(as_real(split_list(node$reals)))
+  }
+  if (!is.null(node$fracs)) {
+    return(from_frac(split_list(node$fracs), bigint))
   }
   simplify_entries(lapply(node$v, from_node, bigint = bigint))
 }

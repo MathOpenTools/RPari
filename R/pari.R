@@ -130,6 +130,9 @@ to_gp <- function(x, session = NULL) {
   }
   if (inherits(x, c("bigz", "bigq"))) {
     s <- as.character(x)
+    if (length(dim(x)) == 2L) {
+      return(gp_matrix(s, nrow(x), ncol(x)))
+    }
     return(if (length(s) == 1L) s else gp_vector(s))
   }
   if (is.null(x)) stop("NULL cannot be sent to PARI/GP", call. = FALSE)
@@ -142,17 +145,25 @@ to_gp <- function(x, session = NULL) {
   if (anyNA(x)) stop("NA cannot be sent to PARI/GP", call. = FALSE)
   if (is.logical(x)) x <- as.integer(x)
   if (is.matrix(x)) {
-    if (!length(x)) {
-      return(sprintf("matrix(%d, %d)", nrow(x), ncol(x)))
-    }
-    rows <- apply(x, 1L, function(r) paste(gp_scalar(r), collapse = ", "))
-    return(paste0("[", paste(rows, collapse = "; "), "]"))
+    s <- if (length(x)) gp_scalar(as.vector(x)) else character()
+    return(gp_matrix(s, nrow(x), ncol(x)))
   }
   s <- gp_scalar(x)
   if (length(s) == 1L && is.null(dim(x))) s else gp_vector(s)
 }
 
 gp_vector <- function(s) paste0("[", paste(s, collapse = ", "), "]")
+
+# The entries `s` go by columns, as in R. In GP [a, b] is a vector: a
+# matrix with one row needs Mat().
+gp_matrix <- function(s, nrow, ncol) {
+  if (!length(s)) {
+    return(sprintf("matrix(%d, %d)", nrow, ncol))
+  }
+  rows <- apply(matrix(s, nrow, ncol), 1L, paste, collapse = ", ")
+  code <- paste0("[", paste(rows, collapse = "; "), "]")
+  if (nrow == 1L) sprintf("Mat(%s)", code) else code
+}
 
 gp_scalar <- function(x) {
   if (is.complex(x)) {
