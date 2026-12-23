@@ -41,6 +41,11 @@ as_r(x, bigint = getOption("rpari.bigint", "auto"), ...)
 
 An R value.
 
+## Details
+
+Integers among fractions count as fractions, in a
+[gmp::bigq](https://rdrr.io/pkg/gmp/man/bigrational.html) vector.
+
 ## Examples
 
 ``` r

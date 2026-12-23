@@ -41,6 +41,11 @@
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="rpari-development-version">rpari (development version)<a class="anchor" aria-label="anchor" href="#rpari-development-version"></a></h2>
 <ul><li>
+<code><a href="../reference/as_r.html">as_r()</a></code> returns the vectors and matrices of fractions as one <code>bigq</code>, not as a list; integers among them become fractions. Without gmp they are text.</li>
+<li>The <code>double</code> value of a fraction with huge terms is right, not <code>NaN</code>.</li>
+<li>
+<code>bigz</code> and <code>bigq</code> matrices, and any matrix with one row, are sent to PARI as matrices, not as vectors.</li>
+<li>
 <code><a href="../reference/pari_call.html">pari_call()</a></code> and <code>P$name()</code> keep the place of the arguments after a <code>NULL</code>: <code>pari_call("vecsort", x, NULL, 4)</code> is now <code>vecsort(x, , 4)</code>. The <code>NULL</code> was dropped and the next argument took its place.</li>
 <li>REUSE 3.3: SPDX headers (GPL-2.0-or-later; MathOpenTools as organization, Enrique Pérez Herrero as copyright holder), <code>REUSE.toml</code> for the rest and the licence text in <code>LICENSES/</code>, left out of the package; <code>make lint</code> and CI run <code>reuse lint</code>. Nothing changes for users.</li>
 </ul></div>
