@@ -1,5 +1,8 @@
 # rpari (development version)
 
+* `pari_call()` and `P$name()` keep the place of the arguments after a
+  `NULL`: `pari_call("vecsort", x, NULL, 4)` is now `vecsort(x, , 4)`. The
+  `NULL` was dropped and the next argument took its place.
 * REUSE 3.3: SPDX headers (GPL-2.0-or-later; MathOpenTools as
   organization, Enrique Pérez Herrero as copyright holder), `REUSE.toml`
   for the rest and the licence text in `LICENSES/`, left out of the

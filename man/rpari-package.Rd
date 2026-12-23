@@ -28,11 +28,16 @@ Useful links:
 
 }
 \author{
-\strong{Maintainer}: Enrique Pérez Herrero \email{energycode.org@gmail.com}
+\strong{Maintainer}: Enrique Pérez Herrero \email{energycode.org@gmail.com} [copyright holder]
 
 Authors:
 \itemize{
-  \item Enrique Pérez Herrero \email{energycode.org@gmail.com}
+  \item Enrique Pérez Herrero \email{energycode.org@gmail.com} [copyright holder]
+}
+
+Other contributors:
+\itemize{
+  \item MathOpenTools [copyright holder]
 }
 
 }

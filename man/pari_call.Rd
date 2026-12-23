@@ -9,7 +9,8 @@ pari_call(fun, ..., session = gp_default())
 \arguments{
 \item{fun}{Name of a GP function, such as \code{"eulerphi"}.}
 
-\item{...}{Arguments, in the order GP expects them.}
+\item{...}{Arguments, in the order GP expects them. \code{NULL} leaves out an
+optional one, which takes its default value in GP.}
 
 \item{session}{A \code{gp_session}.}
 }
@@ -23,5 +24,7 @@ Calls the GP function \code{fun} with the arguments converted by \code{\link[=pa
 if (gp_available()) {
   pari_call("eulerphi", 2^10)
   pari_call("binomial", 50, 25)
+  # vecsort([3, 1, 2], , 4): the flag 4 sorts in decreasing order
+  pari_call("vecsort", c(3, 1, 2), NULL, 4)
 }
 }

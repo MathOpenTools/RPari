@@ -17,7 +17,9 @@ gp_session(
 \item{parisizemax}{Size the stack may grow to, in bytes.}
 
 \item{timeout}{Seconds to wait for each command; a longer computation
-is interrupted and raises an error, and the session stays usable.}
+is interrupted and raises an error. The session stays usable, except
+where the interrupt ends \code{gp} (Windows sends CTRL+BREAK): then it
+stops, and \code{\link[=gp_default]{gp_default()}} starts a new one.}
 
 \item{path}{Path to the \code{gp} program.}
 }

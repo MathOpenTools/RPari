@@ -191,7 +191,8 @@ gp_scalar <- function(x) {
 #' Calls the GP function `fun` with the arguments converted by [pari()].
 #'
 #' @param fun Name of a GP function, such as `"eulerphi"`.
-#' @param ... Arguments, in the order GP expects them.
+#' @param ... Arguments, in the order GP expects them. `NULL` leaves out an
+#'   optional one, which takes its default value in GP.
 #' @param session A `gp_session`.
 #' @return A `pari` object.
 #' @export
@@ -199,6 +200,8 @@ gp_scalar <- function(x) {
 #' if (gp_available()) {
 #'   pari_call("eulerphi", 2^10)
 #'   pari_call("binomial", 50, 25)
+#'   # vecsort([3, 1, 2], , 4): the flag 4 sorts in decreasing order
+#'   pari_call("vecsort", c(3, 1, 2), NULL, 4)
 #' }
 pari_call <- function(fun, ..., session = gp_default()) {
   stopifnot(
@@ -208,9 +211,15 @@ pari_call <- function(fun, ..., session = gp_default()) {
   gp(call_code(fun, ..., session = session), session)
 }
 
+# A NULL leaves its place empty, so that the arguments after it keep
+# theirs; at the end there is no need for the empty places.
 call_code <- function(fun, ..., session) {
-  args <- Filter(Negate(is.null), list(...))
-  code <- vapply(args, to_gp, "", session = session)
+  args <- list(...)
+  given <- which(!vapply(args, is.null, TRUE))
+  args <- args[seq_len(max(given, 0L))]
+  code <- vapply(args, function(arg) {
+    if (is.null(arg)) "" else to_gp(arg, session = session)
+  }, "")
   sprintf("%s(%s)", fun, paste(code, collapse = ", "))
 }
 

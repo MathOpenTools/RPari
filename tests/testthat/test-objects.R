@@ -82,6 +82,24 @@ test_that("indexing and length follow GP", {
   expect_equal(as.character(gp("x + 1")), "x + 1")
 })
 
+test_that("a NULL argument leaves its place empty", {
+  code <- function(...) call_code("f", ..., session = NULL)
+  expect_equal(code(), "f()")
+  expect_equal(code(NULL), "f()")
+  expect_equal(code(1, NULL, NULL), "f(1)")
+  expect_equal(code(1, NULL, 4), "f(1, , 4)")
+  expect_equal(code(NULL, 2, NULL), "f(, 2)")
+  expect_equal(code(1, NULL, NULL, 4), "f(1, , , 4)")
+})
+
+test_that("pari_call keeps the place of the arguments after a NULL", {
+  expect_equal(as_r(pari_call("vecsort", c(3, 1, 2), NULL, 4)), c(3, 2, 1))
+  expect_equal(as_r(P$vecsort(c(3, 1, 2), NULL, 4)), c(3, 2, 1))
+  gp_run("rpari_test(a, b = 7, c = 0) = [a, b, c]")
+  expect_equal(as_r(pari_call("rpari_test", 1, NULL, 3)), c(1, 7, 3))
+  gp_run("kill(rpari_test)")
+})
+
 test_that("pari_call builds the call and drops NULL arguments", {
   expect_equal(as_r(pari_call("binomial", 6, 2)), 15)
   expect_equal(as_r(pari_call("sigma", 12, NULL)), 28)
