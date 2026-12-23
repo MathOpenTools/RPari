@@ -44,7 +44,8 @@ An R value.
 ## Details
 
 Integers among fractions count as fractions, in a
-[gmp::bigq](https://rdrr.io/pkg/gmp/man/bigrational.html) vector.
+[gmp::bigq](https://rdrr.io/pkg/gmp/man/bigrational.html) vector. A
+number too large for a double becomes `Inf` or `-Inf`, with a warning.
 
 ## Examples
 

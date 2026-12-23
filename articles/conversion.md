@@ -121,6 +121,11 @@ as_r(x, bigint = "double")
 Without the `gmp` package, big integers and fractions come back as
 character strings.
 
+A double holds numbers up to about 1.8e308. A larger one becomes `Inf`
+or `-Inf`, with a warning;
+[`as.character()`](https://rdrr.io/r/base/character.html) keeps its
+digits.
+
 ## Base R generics
 
 [`as.integer()`](https://rdrr.io/r/base/integer.html),

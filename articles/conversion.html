@@ -252,6 +252,9 @@ when a column must have one type:</p>
 <span><span class="co">#&gt; [1] 1.000000e+00 1.180592e+21</span></span></code></pre></div>
 <p>Without the <code>gmp</code> package, big integers and fractions come
 back as character strings.</p>
+<p>A double holds numbers up to about 1.8e308. A larger one becomes
+<code>Inf</code> or <code>-Inf</code>, with a warning;
+<code><a href="https://rdrr.io/r/base/character.html" class="external-link">as.character()</a></code> keeps its digits.</p>
 </div>
 <div class="section level2">
 <h2 id="base-r-generics">Base R generics<a class="anchor" aria-label="anchor" href="#base-r-generics"></a>
