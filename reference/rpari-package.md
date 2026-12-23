@@ -36,7 +36,12 @@ Useful links:
 ## Author
 
 **Maintainer**: Enrique Pérez Herrero <energycode.org@gmail.com>
+\[copyright holder\]
 
 Authors:
 
-- Enrique Pérez Herrero <energycode.org@gmail.com>
+- Enrique Pérez Herrero <energycode.org@gmail.com> \[copyright holder\]
+
+Other contributors:
+
+- MathOpenTools \[copyright holder\]

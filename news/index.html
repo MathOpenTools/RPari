@@ -40,7 +40,9 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="rpari-development-version">rpari (development version)<a class="anchor" aria-label="anchor" href="#rpari-development-version"></a></h2>
-<ul><li>REUSE 3.3: SPDX headers (GPL-2.0-or-later; MathOpenTools as organization, Enrique Pérez Herrero as copyright holder), <code>REUSE.toml</code> for the rest and the licence text in <code>LICENSES/</code>, left out of the package; <code>make lint</code> and CI run <code>reuse lint</code>. Nothing changes for users.</li>
+<ul><li>
+<code><a href="../reference/pari_call.html">pari_call()</a></code> and <code>P$name()</code> keep the place of the arguments after a <code>NULL</code>: <code>pari_call("vecsort", x, NULL, 4)</code> is now <code>vecsort(x, , 4)</code>. The <code>NULL</code> was dropped and the next argument took its place.</li>
+<li>REUSE 3.3: SPDX headers (GPL-2.0-or-later; MathOpenTools as organization, Enrique Pérez Herrero as copyright holder), <code>REUSE.toml</code> for the rest and the licence text in <code>LICENSES/</code>, left out of the package; <code>make lint</code> and CI run <code>reuse lint</code>. Nothing changes for users.</li>
 </ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.0" id="rpari-010">rpari 0.1.0<a class="anchor" aria-label="anchor" href="#rpari-010"></a></h2>

@@ -17,7 +17,8 @@ pari_call(fun, ..., session = gp_default())
 
 - ...:
 
-  Arguments, in the order GP expects them.
+  Arguments, in the order GP expects them. `NULL` leaves out an optional
+  one, which takes its default value in GP.
 
 - session:
 
@@ -33,6 +34,8 @@ A `pari` object.
 if (gp_available()) {
   pari_call("eulerphi", 2^10)
   pari_call("binomial", 50, 25)
+  # vecsort([3, 1, 2], , 4): the flag 4 sorts in decreasing order
+  pari_call("vecsort", c(3, 1, 2), NULL, 4)
 }
-#> 126410606437752
+#> [3, 2, 1]
 ```

@@ -31,7 +31,10 @@ gp_session(
 - timeout:
 
   Seconds to wait for each command; a longer computation is interrupted
-  and raises an error, and the session stays usable.
+  and raises an error. The session stays usable, except where the
+  interrupt ends `gp` (Windows sends CTRL+BREAK): then it stops, and
+  [`gp_default()`](https://mathopentools.github.io/RPari/reference/gp_default.md)
+  starts a new one.
 
 - path:
 
