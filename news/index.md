@@ -2,6 +2,9 @@
 
 ## rpari (development version)
 
+- The article on sessions explains how to use rpari with `parallel`:
+  each process has its own session, `pari` objects do not travel between
+  processes, and `random()` needs a seed in each one.
 - Converting a number too large for an R double, such as `1e400`, still
   gives `Inf`, but now with a warning.
 - Errors that do not come from GP have their own classes:

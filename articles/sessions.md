@@ -99,10 +99,10 @@ millisecond:
 ``` r
 
 system.time(for (i in 1:200) gp("1 + 1", s))[["elapsed"]] / 200
-#> [1] 0.00032
+#> [1] 0.00029
 system.time(gp("factor(2^256 + 1)", s))
 #>    user  system elapsed 
-#>   0.001   0.000   0.716
+#>   0.001   0.000   0.623
 ```
 
 So prefer one call that does a lot over many small ones: build vectors
@@ -117,3 +117,32 @@ length(as_r(squarefree))
 #> [1] 608
 gp_stop(s)
 ```
+
+## Parallel computing
+
+Each R process has its own default session, so the functions of the
+`parallel` package work without any preparation:
+
+``` r
+
+unlist(parallel::mclapply(
+  1:4, function(k) as_r(gp(sprintf("bigomega(2^%d - 1)", 60 + k))),
+  mc.cores = 2
+))
+#> [1] 1 3 7 7
+```
+
+`mclapply()` does not run in parallel on Windows; use `makeCluster()`
+and `parLapply()` there.
+
+- **Objects do not travel.** A `pari` object belongs to the session of
+  its process: in another one, it raises an `rpari_session_error`. Send
+  GP code or R values, and return the result of
+  [`as_r()`](https://mathopentools.github.io/RPari/reference/as_r.md) or
+  [`as.character()`](https://rdrr.io/r/base/character.html).
+- **Random numbers repeat.** Every session starts with the same seed, so
+  `random()` gives the same numbers in all the processes. Give each one
+  its own with `gp_run(sprintf("setrand(%d)", k))`.
+- **Each session costs time to start**, so parallel computing is worth
+  it only for long tasks. Many short calls are faster in one call, as
+  above.

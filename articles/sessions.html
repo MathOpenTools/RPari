@@ -175,10 +175,10 @@ runs at the full speed of PARI’s C library; each call adds a round trip
 of about a millisecond:</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/system.time.html" class="external-link">system.time</a></span><span class="op">(</span><span class="kw">for</span> <span class="op">(</span><span class="va">i</span> <span class="kw">in</span> <span class="fl">1</span><span class="op">:</span><span class="fl">200</span><span class="op">)</span> <span class="fu"><a href="../reference/gp.html">gp</a></span><span class="op">(</span><span class="st">"1 + 1"</span>, <span class="va">s</span><span class="op">)</span><span class="op">)</span><span class="op">[[</span><span class="st">"elapsed"</span><span class="op">]</span><span class="op">]</span> <span class="op">/</span> <span class="fl">200</span></span>
-<span><span class="co">#&gt; [1] 0.00032</span></span>
+<span><span class="co">#&gt; [1] 0.00029</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/system.time.html" class="external-link">system.time</a></span><span class="op">(</span><span class="fu"><a href="../reference/gp.html">gp</a></span><span class="op">(</span><span class="st">"factor(2^256 + 1)"</span>, <span class="va">s</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt;    user  system elapsed </span></span>
-<span><span class="co">#&gt;   0.001   0.000   0.716</span></span></code></pre></div>
+<span><span class="co">#&gt;   0.001   0.000   0.623</span></span></code></pre></div>
 <p>So prefer one call that does a lot over many small ones: build
 vectors with GP’s <code><a href="https://rdrr.io/r/base/vector.html" class="external-link">vector()</a></code>, <code>select()</code> and
 <code><a href="https://rdrr.io/r/base/apply.html" class="external-link">apply()</a></code> and convert once.</p>
@@ -188,6 +188,36 @@ vectors with GP’s <code><a href="https://rdrr.io/r/base/vector.html" class="ex
 <span><span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="fu"><a href="../reference/as_r.html">as_r</a></span><span class="op">(</span><span class="va">squarefree</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] 608</span></span>
 <span><span class="fu"><a href="../reference/gp_stop.html">gp_stop</a></span><span class="op">(</span><span class="va">s</span><span class="op">)</span></span></code></pre></div>
+</div>
+<div class="section level2">
+<h2 id="parallel-computing">Parallel computing<a class="anchor" aria-label="anchor" href="#parallel-computing"></a>
+</h2>
+<p>Each R process has its own default session, so the functions of the
+<code>parallel</code> package work without any preparation:</p>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/unlist.html" class="external-link">unlist</a></span><span class="op">(</span><span class="fu">parallel</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/parallel/mclapply.html" class="external-link">mclapply</a></span><span class="op">(</span></span>
+<span>  <span class="fl">1</span><span class="op">:</span><span class="fl">4</span>, <span class="kw">function</span><span class="op">(</span><span class="va">k</span><span class="op">)</span> <span class="fu"><a href="../reference/as_r.html">as_r</a></span><span class="op">(</span><span class="fu"><a href="../reference/gp.html">gp</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"bigomega(2^%d - 1)"</span>, <span class="fl">60</span> <span class="op">+</span> <span class="va">k</span><span class="op">)</span><span class="op">)</span><span class="op">)</span>,</span>
+<span>  mc.cores <span class="op">=</span> <span class="fl">2</span></span>
+<span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] 1 3 7 7</span></span></code></pre></div>
+<p><code>mclapply()</code> does not run in parallel on Windows; use
+<code>makeCluster()</code> and <code>parLapply()</code> there.</p>
+<ul>
+<li>
+<strong>Objects do not travel.</strong> A <code>pari</code> object
+belongs to the session of its process: in another one, it raises an
+<code>rpari_session_error</code>. Send GP code or R values, and return
+the result of <code><a href="../reference/as_r.html">as_r()</a></code> or <code><a href="https://rdrr.io/r/base/character.html" class="external-link">as.character()</a></code>.</li>
+<li>
+<strong>Random numbers repeat.</strong> Every session starts with
+the same seed, so <code>random()</code> gives the same numbers in all
+the processes. Give each one its own with
+<code>gp_run(sprintf("setrand(%d)", k))</code>.</li>
+<li>
+<strong>Each session costs time to start</strong>, so parallel
+computing is worth it only for long tasks. Many short calls are faster
+in one call, as above.</li>
+</ul>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>
