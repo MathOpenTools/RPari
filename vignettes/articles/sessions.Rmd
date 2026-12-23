@@ -104,3 +104,27 @@ squarefree <- gp("select(issquarefree, [1..1000])", s)
 length(as_r(squarefree))
 gp_stop(s)
 ```
+
+## Parallel computing
+
+Each R process has its own default session, so the functions of the
+`parallel` package work without any preparation:
+
+```{r, eval = .Platform$OS.type != "windows"}
+unlist(parallel::mclapply(
+  1:4, function(k) as_r(gp(sprintf("bigomega(2^%d - 1)", 60 + k))),
+  mc.cores = 2
+))
+```
+
+`mclapply()` does not run in parallel on Windows; use `makeCluster()` and
+`parLapply()` there.
+
+- **Objects do not travel.** A `pari` object belongs to the session of its
+  process: in another one, it raises an `rpari_session_error`. Send GP code
+  or R values, and return the result of `as_r()` or `as.character()`.
+- **Random numbers repeat.** Every session starts with the same seed, so
+  `random()` gives the same numbers in all the processes. Give each one its
+  own with `gp_run(sprintf("setrand(%d)", k))`.
+- **Each session costs time to start**, so parallel computing is worth it
+  only for long tasks. Many short calls are faster in one call, as above.

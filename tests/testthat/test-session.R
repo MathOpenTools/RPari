@@ -95,6 +95,25 @@ test_that("collected objects free their gp variables", {
   expect_equal(as_r(gp(name, s)), 0)
 })
 
+test_that("each forked process has its own session", {
+  skip_on_os("windows")
+  pid <- gp_default()$proc$get_pid()
+  x <- gp("7")
+  forked <- parallel::mclapply(1:4, function(i) {
+    list(
+      value = as_r(pari_call("eulerphi", 100 + i)),
+      pid = gp_default()$proc$get_pid(),
+      parent = tryCatch(as_r(x), rpari_session_error = function(e) "stopped")
+    )
+  }, mc.cores = 2)
+  expect_equal(vapply(forked, `[[`, 1, "value"), c(100, 32, 102, 48))
+  expect_false(pid %in% vapply(forked, `[[`, 1L, "pid"))
+  expect_equal(vapply(forked, `[[`, "", "parent"), rep("stopped", 4))
+  # the session of the parent is untouched
+  expect_equal(gp_default()$proc$get_pid(), pid)
+  expect_equal(as_r(x), 7)
+})
+
 test_that("the default session is shared and restarts after gp_stop", {
   s <- gp_default()
   expect_identical(gp_default(), s)
