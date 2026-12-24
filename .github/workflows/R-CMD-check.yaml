@@ -12,6 +12,7 @@ on:
 jobs:
   R-CMD-check:
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
     name: >-
       ${{ matrix.os }}${{ matrix.pari &&
       format(' (PARI/GP {0})', matrix.pari) || '' }}
@@ -36,7 +37,10 @@ jobs:
 
       - name: Install PARI/GP (Linux)
         if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y pari-gp
+        # Without its recommended packages: TeX, the manual and the data files.
+        run: >-
+          sudo apt-get update &&
+          sudo apt-get install -y --no-install-recommends pari-gp
 
       - name: Check the PARI/GP version
         if: matrix.pari

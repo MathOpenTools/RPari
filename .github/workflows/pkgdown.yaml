@@ -15,6 +15,7 @@ permissions: read-all
 jobs:
   pkgdown:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     concurrency:
       group: >-
         pkgdown-${{ github.event_name != 'pull_request' ||
@@ -27,7 +28,10 @@ jobs:
       - uses: actions/checkout@v5
 
       - name: Install PARI/GP
-        run: sudo apt-get update && sudo apt-get install -y pari-gp
+        # Without its recommended packages: TeX, the manual and the data files.
+        run: >-
+          sudo apt-get update &&
+          sudo apt-get install -y --no-install-recommends pari-gp
 
       - uses: r-lib/actions/setup-pandoc@v2
 
