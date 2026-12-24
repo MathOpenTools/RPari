@@ -19,6 +19,11 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
+        # Forgejo has no macOS or Windows runner: only GitHub runs those jobs.
+        exclude: >-
+          ${{ fromJSON(github.server_url == 'https://github.com' && '[]'
+          || '[{"os": "macos-latest"},
+          {"os": "windows-latest"}]') }}
         include:
           # the oldest PARI/GP of DESCRIPTION: Ubuntu 24.04 packages 2.15
           - os: ubuntu-24.04
