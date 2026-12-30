@@ -61,7 +61,9 @@ jobs:
         run: |
           dir="$RUNNER_TEMP/pari"
           mkdir -p "$dir"
-          curl -sSfLo "$dir/gp.exe" \
+          # The PARI server sometimes refuses the connection: try again.
+          curl -sSfL --retry 5 --retry-all-errors --connect-timeout 20 \
+            -o "$dir/gp.exe" \
             https://pari.math.u-bordeaux.fr/pub/pari/windows/gp64-2-19-1.exe
           sum=1dd6a5a72fb8ecbbabe112281236fb1e19264501040e500109469b6cc07efccd
           echo "$sum  $dir/gp.exe" | sha256sum -c -
